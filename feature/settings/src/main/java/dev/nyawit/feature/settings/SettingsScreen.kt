@@ -2,6 +2,7 @@ package dev.nyawit.feature.settings
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -198,7 +199,10 @@ fun SettingsScreen(
                 Box(modifier = Modifier.fillMaxSize().padding(14.dp)) {
                     AnimatedContent(
                         targetState = selected,
-                        transitionSpec = { fadeIn() togetherWith fadeOut() },
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(120)) togetherWith
+                                fadeOut(animationSpec = tween(120))
+                        },
                         label = "settingsDetail",
                     ) { entry ->
                         detailContent(entry)

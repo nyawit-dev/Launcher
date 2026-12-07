@@ -112,7 +112,7 @@ fun <T> TvCenterCarousel(
                     targetValue = logicalTarget,
                     animationSpec = spring(
                         dampingRatio = 0.90f,
-                        stiffness = Spring.StiffnessMediumLow,
+                        stiffness = Spring.StiffnessMedium,
                     ),
                 )
             }
@@ -237,10 +237,10 @@ fun <T> TvCenterCarousel(
 
         val visibleIndices = remember(anchorIndex, count, circular) {
             if (circular) {
-                (-3..3).map { offset -> ((anchorIndex + offset) % count + count) % count }.distinct()
+                (-2..2).map { offset -> ((anchorIndex + offset) % count + count) % count }.distinct()
             } else {
-                val minI = (anchorIndex - 3).coerceAtLeast(0)
-                val maxI = (anchorIndex + 3).coerceAtMost(count - 1)
+                val minI = (anchorIndex - 2).coerceAtLeast(0)
+                val maxI = (anchorIndex + 2).coerceAtMost(count - 1)
                 (minI..maxI).toList()
             }
         }
