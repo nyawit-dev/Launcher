@@ -30,7 +30,8 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             // The session needs the user to confirm in the system installer UI, which
             // arrives inside this broadcast — launch it, or the install silently stalls.
             val confirmation = intent?.getParcelableExtra(
-                PackageInstaller.EXTRA_INTENT,
+                // PackageInstaller.EXTRA_INTENT (not in this project's compile SDK stubs).
+                "android.content.pm.extra.INTENT",
                 Intent::class.java,
             )
             confirmIntent(confirmation, context)
