@@ -1,192 +1,109 @@
-# LauncherTv — Nyawit Launcher
+# Nyawit Launcher (LauncherTv)
 
-Launcher Android TV dengan Compose dan MVI. Package `dev.nyawit.launcher`, tampilan TV
-berbasis D-pad (tanpa touchscreen), dengan port arsitektur lama ke modul terpisah.
+An Android TV launcher built with Jetpack Compose and MVI (`dev.nyawit.launcher`). Designed for D-pad remote navigation with 20 Dark & Light theme styles (each with its own dedicated UI components and CC0/Public Domain default background), a 3D centered horizontal app carousel, category filters, custom wallpaper blur & ambient clock mode, and automatic Day/Night theming.
 
-## Modul
+## Modules
 
-| Modul | Isi |
+| Module | Purpose |
 |---|---|
-| `:app` | Composition root, `MainActivity`, navigasi, `AppGraph`, `BootReceiver` |
-| `:domain` | Kotlin JVM murni: model, aturan launcher, port |
-| `:platform` | Adapter Android: PackageManager, SharedPreferences, clock, wallpaper |
-| `:core:ui` | Design system Compose, MVI base (`MviViewModel`, `MviHost`), `TvList` |
-| `:core:utils` | Format jam/tanggal |
-| `:feature:home` | Home screen, tile, move mode, tile menu |
-| `:feature:settings` | Settings, appearance, hide apps, wallpaper, search, auto-start, about |
+| `:app` | Composition root, `MainActivity`, navigation stack, `AppGraph`, `BootReceiver` |
+| `:domain` | Pure Kotlin/JVM models, launcher rules, and ports |
+| `:platform` | Android adapters: `PackageManager`, `SharedPreferences`, clock, wallpaper/blur, system status |
+| `:core:ui` | Compose design system, MVI base (`MviViewModel`, `MviHost`), `TvCenterCarousel`, `TvList`, 20 style components |
+| `:core:utils` | Clock & date formatting utilities |
+| `:feature:home` | Home carousel, status bar shortcuts, tile menu, category picker, rename, ambient mode |
+| `:feature:settings` | Two-pane TV Settings hub (Appearance, Hide Apps, Wallpaper & Ambient, Search, Auto Start, About) |
 
-Dependency hanya mengarah ke bawah: `:domain` tidak bergantung apa pun, dan hanya `:app`
-yang mengetahui semua modul.
+Dependencies strictly point downward: `:domain` has zero Android dependencies, and only `:app` wires all modules together.
 
-## Versi & build code
+## Install on Android TV
 
-Versi aplikasi diatur di [`gradle.properties`](gradle.properties), bukan di `build.gradle.kts`:
+Download the latest release APK from [GitHub Releases](https://github.com/nyawit-dev/Launcher/releases).
 
-```properties
-launcher.versionCode=1
-launcher.versionName=1.0
-```
+1. On your Android TV, open **Settings → Device Preferences → About** and enable Developer Options (press **OK** 7 times on **Build**), then enable **USB debugging** or **Network debugging**.
+2. Connect to your TV from your computer:
 
-`app/build.gradle.kts` membacanya:
-
-```kotlin
-val launcherVersionCode = providers.gradleProperty("launcher.versionCode").getOrElse("1").toInt()
-val launcherVersionName = providers.gradleProperty("launcher.versionName").getOrElse("1.0")
-```
-
-Cara mengubahnya:
-
-1. Buka `gradle.properties`.
-2. Naikkan `launcher.versionCode` satu angka setiap rilis (Android menolak memasang APK
-   dengan code yang sama atau lebih kecil di atas versi yang sudah terpasang).
-3. Ubah `launcher.versionName` menjadi versi yang ditampilkan ke pengguna.
-4. Sync/rebuild. `versionName` otomatis tampil di layar **About** dan di daftar app TV.
-
-Contoh untuk rilis berikutnya:
-
-```properties
-launcher.versionCode=2
-launcher.versionName=1.1
-```
-
-## Build
-
-Kebutuhan:
-
-- JDK yang didukung Gradle (project ini memakai Java 11 sebagai target kompilasi).
-- Android SDK dengan platform yang dipakai `compileSdk` (37).
-- `local.properties` berisi `sdk.dir=...` ke Android SDK.
-
-Dari root project (`D:\Android\project\LauncherTv`):
-
-```bat
-:: APK debug (langsung bisa dipasang)
-.\gradlew.bat :app:assembleDebug
-
-:: APK release (unsigned sampai signing dikonfigurasi)
-.\gradlew.bat :app:assembleRelease
-```
-
-Hasil:
-
-```
-app\build\outputs\apk\debug\app-debug.apk
-app\build\outputs\apk\release\app-release-unsigned.apk
-```
-
-Menjalankan semua check:
-
-```bat
-.\gradlew.bat :domain:test :core:ui:testDebugUnitTest :core:utils:testDebugUnitTest :feature:home:testDebugUnitTest :feature:settings:testDebugUnitTest
-```
-
-Untuk distribusi release, tambahkan signing config (keystore) di `app/build.gradle.kts`
-atau tanda tangani APK-nya dengan `apksigner`.
-
-## Instal ke Android TV
-
-1. Di TV, buka **Settings → Device Preferences → About** dan aktifkan developer options
-   (tekan 7 kali pada Build), lalu aktifkan **USB debugging** atau **Network debugging**.
-2. Cari IP TV, lalu hubungkan dari komputer:
-
-   ```bat
+   ```bash
    adb connect 192.168.1.50:5555
    adb devices
    ```
 
-3. Pasang APK-nya:
+3. Install the release APK:
 
-   ```bat
-   adb install -r app\build\outputs\apk\debug\app-debug.apk
+   ```bash
+   adb install -r nyawit-launcher-v1.0.0-release.apk
    ```
 
-   Ganti path dengan APK release yang sudah ditandatangani bila ada.
+4. Open **Launcher** from your TV's app drawer.
 
-4. Buka app dari daftar aplikasi TV untuk mencobanya.
+## Set as Default Launcher
 
-## Menjadikan launcher default
+The app registers `MAIN` + `HOME` + `DEFAULT` in `AndroidManifest.xml`.
 
-App ini sudah mendaftar sebagai home screen lewat intent filter `MAIN` + `HOME` +
-`DEFAULT` di `AndroidManifest.xml`.
+### Option 1: Using the TV remote (recommended)
 
-### Cara 1: dari remote (paling mudah)
+1. Install the APK.
+2. Press the **Home** button on your remote.
+3. Choose **Launcher** in the Home app chooser dialog.
+4. Select **Always**.
 
-1. Pasang APK.
-2. Tekan tombol **Home** di remote.
-3. Pilih **Launcher** pada dialog pemilihan home app.
-4. Pilih **Always** / **Selalu**.
+If the dialog does not appear, your TV OEM suppresses the Home chooser; use Option 2.
 
-Jika tidak ada dialog, berarti TV punya home app bawaan yang tidak menawarkan pilihan;
-gunakan cara 2.
+### Option 2: Using ADB
 
-### Cara 2: lewat adb
+Set the home activity directly (Android 10+):
 
-Set home activity langsung (Android 10+):
-
-```bat
+```bash
 adb shell cmd package set-home-activity dev.nyawit.launcher/.MainActivity
 ```
 
-Cek hasilnya:
+Verify the active home component:
 
-```bat
+```bash
 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
 ```
 
-Jika masih menunjuk launcher bawaan, nonaktifkan launcher bawaan (pastikan LauncherTv
-sudah terpasang sebelum melakukannya):
+If it still points to the stock launcher, disable the stock package (make sure Nyawit Launcher is already installed first):
 
-```bat
-:: Android TV 5.1–7.1
+```bash
+# Android TV 5.1–7.1
 adb shell pm disable-user --user 0 com.google.android.leanbacklauncher
 
-:: Android TV 8.0+
+# Android TV 8.0+
 adb shell pm disable-user --user 0 com.google.android.tvlauncher
 
-:: Google TV
+# Google TV
 adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
 ```
 
-Pada beberapa perangkat Google TV, setelah launcher bawaan dinonaktifkan masih muncul
-layar recovery setup wizard. Nonaktifkan juga:
+On some Google TV devices, disable the setup wizard recovery screen if prompted:
 
-```bat
+```bash
 adb shell pm disable-user --user 0 com.google.android.tungsten.setupwraith/.RecoveryActivity
 ```
 
-Tekan **Home** lagi; LauncherTv sekarang jadi home screen.
+### Restore the stock launcher
 
-### Mengembalikan launcher bawaan
-
-```bat
+```bash
 adb shell pm enable com.google.android.tvlauncher
 ```
 
-Sesuaikan nama package dengan perangkat Anda.
+> **Important:** Do not uninstall Nyawit Launcher while the stock launcher is disabled, otherwise pressing **Home** will have no target activity. On Fire TV devices, use **Launcher Manager** instead of disabling the stock launcher via ADB.
 
-> **Penting:** jangan uninstall LauncherTv selama launcher bawaan masih dinonaktifkan,
-> karena tombol Home tidak punya tujuan lain. Di Fire TV, gunakan **Launcher Manager**
-> daripada menonaktifkan launcher bawaan lewat adb.
+## Auto Start After Boot
 
-## Auto start setelah boot
+In **Settings → Auto start**, choose an app to launch automatically once after TV boot (`RECEIVE_BOOT_COMPLETED` via `BootReceiver`). Some Android TV firmware versions restrict background activity launches; behavior depends on system OEM policies.
 
-Di **Settings → Auto start**, pilih satu app yang dibuka otomatis sekali setelah TV
-selesai boot. Manifest sudah meminta `RECEIVE_BOOT_COMPLETED` dan mendaftarkan
-`BootReceiver`. Beberapa versi Android membatasi pembukaan activity dari background;
-kalau app tidak terbuka, batasan sistem yang menolaknya, bukan launcher.
+## Development Architecture
 
-## Struktur pengembangan
-
-Setiap fitur mengikuti alur MVI yang sama:
+Every feature follows the same MVI flow:
 
 ```
-Contract (State, Intent, Effect) → Reducer (fungsi murni) → ViewModel → Screen (Compose)
+Contract (State, Intent, Effect) → Pure Reducer → ViewModel → Compose Screen
 ```
 
-- Aturan dan port tinggal di `:domain`, adapter Android di `:platform`, dan tidak ada
-  layar yang menyentuh API Android secara langsung.
-- Tambah fitur baru sebagai package di `:feature:*`, port-nya di `:domain`, adapter-nya
-  di `:platform`, dan daftarkan di `AppGraph`.
+- Business rules and port interfaces live in `:domain`, Android adapters live in `:platform`, and UI screens never access Android APIs directly.
+- Add new features as packages under `:feature:*`, define ports in `:domain`, implement adapters in `:platform`, and wire them in `AppGraph`.
 
 ## 🤝 Contributing
 
@@ -196,10 +113,10 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 - Platform-specific testing
 - How to add new transport support
 
-## ☕ Donasi
+## ☕ Donate
 
-Jika library ini membantu proyek Anda, dukung pengembangan dengan mentraktir kopi:
+If this project helps yours, consider supporting development with a coffee:
 
-**Trakteer Saya**
+**Trakteer**
 
 👉 https://trakteer.id/ringga_dev/gift

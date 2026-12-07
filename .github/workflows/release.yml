@@ -56,15 +56,15 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test --no-daemon
 
-      - name: Build Release & Debug APKs
+      - name: Build Release APK
         env:
           RELEASE_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
           RELEASE_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleRelease --no-daemon
 
-      - name: Package release assets and checksums
+      - name: Package release asset and checksum
         id: package
         run: |
           TAG_NAME="${{ github.ref_name }}"
@@ -73,9 +73,7 @@ jobs:
           fi
           mkdir -p release-assets
           RELEASE_APK=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
-          DEBUG_APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)
           cp "$RELEASE_APK" "release-assets/nyawit-launcher-${TAG_NAME}-release.apk"
-          cp "$DEBUG_APK" "release-assets/nyawit-launcher-${TAG_NAME}-debug.apk"
           (cd release-assets && sha256sum *.apk > SHA256SUMS.txt)
           echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"
           ls -lh release-assets
