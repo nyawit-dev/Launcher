@@ -1,5 +1,7 @@
 # Nyawit Launcher (LauncherTv)
 
+![Launcher TV](docs/assets/launcher-tv-banner.jpg)
+
 An Android TV launcher built with Jetpack Compose and MVI (`dev.nyawit.launcher`). Designed for D-pad remote navigation with 20 Dark & Light theme styles (each with its own dedicated UI components and CC0/Public Domain default background), a 3D centered horizontal app carousel, category filters, custom wallpaper blur & ambient clock mode, and automatic Day/Night theming.
 
 ## Modules
