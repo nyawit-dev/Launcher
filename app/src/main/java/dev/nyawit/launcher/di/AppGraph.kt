@@ -14,7 +14,7 @@ import dev.nyawit.domain.update.AppUpdater
 import dev.nyawit.platform.apps.AppArtworks
 import dev.nyawit.platform.pictures.WallpaperImages
 import org.koin.core.KoinApplication
-import org.koin.core.context.koinApplication
+import org.koin.core.koinApplication
 
 /**
  * Composition root: owns the Koin container ([appModule]) and hands each screen its adapters.
