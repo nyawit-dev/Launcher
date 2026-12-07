@@ -21,10 +21,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -79,6 +80,10 @@ fun AppearanceScreen(
     modifier: Modifier = Modifier,
 ) {
     val appearance = state.appearance
+    val currentOnIntent by rememberUpdatedState(onIntent)
+    val onStyleSelected: (ThemeStyle) -> Unit = remember {
+        { style -> currentOnIntent(AppearanceIntent.StyleSelected(style)) }
+    }
     var selectedCategory by rememberSaveable {
         mutableStateOf<ThemeStyleCategory?>(null)
     }
@@ -87,66 +92,75 @@ fun AppearanceScreen(
         modifier = modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Column(
+        val visibleCategories = remember(selectedCategory) {
+            selectedCategory?.let(::listOf) ?: ThemeStyleCategory.entries
+        }
+
+        LazyColumn(
             modifier = Modifier
                 .weight(1.45f)
                 .fillMaxHeight()
-                .verticalScroll(rememberScrollState())
                 .padding(end = 4.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.appearance_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            item(key = "appearance-title") {
+                Text(
+                    text = stringResource(R.string.appearance_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
 
-            Section(stringResource(R.string.appearance_style)) {
-                FlowRowGroup {
-                    OptionChip(
-                        label = "${stringResource(R.string.style_cat_all)} (${ThemeStyle.entries.size})",
-                        selected = selectedCategory == null,
-                        onClick = { selectedCategory = null },
-                    )
-                    ThemeStyleCategory.entries.forEach { category ->
-                        val count = remember(category) {
-                            ThemeStyle.entries.count { it.category == category }
-                        }
+            item(key = "style-chips") {
+                Section(stringResource(R.string.appearance_style)) {
+                    FlowRowGroup {
                         OptionChip(
-                            label = "${stringResource(category.labelResource())} ($count)",
-                            selected = selectedCategory == category,
-                            onClick = { selectedCategory = category },
+                            label = "${stringResource(R.string.style_cat_all)} (${ThemeStyle.entries.size})",
+                            selected = selectedCategory == null,
+                            onClick = { selectedCategory = null },
                         )
+                        ThemeStyleCategory.entries.forEach { category ->
+                            val count = remember(category) {
+                                ThemeStyle.entries.count { it.category == category }
+                            }
+                            OptionChip(
+                                label = "${stringResource(category.labelResource())} ($count)",
+                                selected = selectedCategory == category,
+                                onClick = { selectedCategory = category },
+                            )
+                        }
                     }
                 }
-                Spacer(Modifier.height(2.dp))
-                val visibleCategories = remember(selectedCategory) {
-                    selectedCategory?.let(::listOf) ?: ThemeStyleCategory.entries
+            }
+
+            items(visibleCategories, key = { it.name }) { category ->
+                val stylesInCategory = remember(category) {
+                    ThemeStyle.entries.filter { it.category == category }
                 }
-                visibleCategories.forEach { category ->
-                    val stylesInCategory = remember(category) {
-                        ThemeStyle.entries.filter { it.category == category }
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "${stringResource(category.labelResource())} (${stylesInCategory.size})",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    FlowRowGroup(modifier = Modifier.padding(end = 6.dp, bottom = 6.dp)) {
-                        stylesInCategory.forEach { style ->
-                            key(style) {
-                                ThemeStyleCard(
-                                    style = style,
-                                    selected = appearance.theme.style == style,
-                                    onClick = { onIntent(AppearanceIntent.StyleSelected(style)) },
-                                )
+                    stylesInCategory.chunked(3).forEach { rowStyles ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            rowStyles.forEach { style ->
+                                key(style) {
+                                    ThemeStyleCard(
+                                        style = style,
+                                        selected = appearance.theme.style == style,
+                                        onStyleSelected = onStyleSelected,
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
 
-            Section(stringResource(R.string.appearance_auto_theme)) {
+            item(key = "auto-theme") {
+                Section(stringResource(R.string.appearance_auto_theme)) {
                 FlowRowGroup {
                     OptionChip(
                         label = stringResource(
@@ -176,9 +190,11 @@ fun AppearanceScreen(
                         )
                     }
                 }
+                }
             }
 
-            Section(stringResource(R.string.appearance_sort_order)) {
+            item(key = "sort-order") {
+                Section(stringResource(R.string.appearance_sort_order)) {
                 FlowRowGroup {
                     OptionChip(
                         label = stringResource(R.string.appearance_sort_custom),
@@ -196,9 +212,11 @@ fun AppearanceScreen(
                         onClick = { onIntent(AppearanceIntent.SortOrderSelected(AppSortOrder.NAME)) },
                     )
                 }
+                }
             }
 
-            Section(stringResource(R.string.appearance_tile_style)) {
+            item(key = "tile-style") {
+                Section(stringResource(R.string.appearance_tile_style)) {
                 FlowRowGroup {
                     OptionChip(
                         label = stringResource(R.string.appearance_tile_auto),
@@ -221,17 +239,21 @@ fun AppearanceScreen(
                         onClick = { onIntent(AppearanceIntent.TileStyleSelected(TileStyle.COMPACT)) },
                     )
                 }
+                }
             }
 
-            Section(stringResource(R.string.appearance_tile_size)) {
+            item(key = "tile-size") {
+                Section(stringResource(R.string.appearance_tile_size)) {
                 FlowRowGroup {
                     TileSizeOption(Appearance.SmallTile, R.string.appearance_tile_small, appearance, onIntent)
                     TileSizeOption(Appearance.MediumTile, R.string.appearance_tile_medium, appearance, onIntent)
                     TileSizeOption(Appearance.LargeTile, R.string.appearance_tile_large, appearance, onIntent)
                 }
+                }
             }
 
-            Section(stringResource(R.string.appearance_app_names)) {
+            item(key = "app-names") {
+                Section(stringResource(R.string.appearance_app_names)) {
                 OptionChip(
                     label = stringResource(
                         if (appearance.showAppNames) R.string.appearance_app_names_on else R.string.appearance_app_names_off,
@@ -239,9 +261,11 @@ fun AppearanceScreen(
                     selected = appearance.showAppNames,
                     onClick = { onIntent(AppearanceIntent.AppNamesToggled) },
                 )
+                }
             }
 
-            Section(stringResource(R.string.appearance_clock_style)) {
+            item(key = "clock-style") {
+                Section(stringResource(R.string.appearance_clock_style)) {
                 FlowRowGroup {
                     OptionChip(
                         label = stringResource(R.string.appearance_clock_compact),
@@ -260,7 +284,7 @@ fun AppearanceScreen(
                     )
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            }
         }
 
         Column(
@@ -329,7 +353,7 @@ private fun TraitBadge(text: String, shape: RoundedCornerShape) {
 private fun ThemeStyleCard(
     style: ThemeStyle,
     selected: Boolean,
-    onClick: () -> Unit,
+    onStyleSelected: (ThemeStyle) -> Unit,
 ) {
     val cardRoles = remember(style) { colorRoles(ThemeAppearance(style = style)) }
     val cardSpec = remember(style) { visualSpecOf(style) }
@@ -355,7 +379,7 @@ private fun ThemeStyleCard(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick,
+                onClick = { onStyleSelected(style) },
             ),
         propagateMinConstraints = true,
     ) {

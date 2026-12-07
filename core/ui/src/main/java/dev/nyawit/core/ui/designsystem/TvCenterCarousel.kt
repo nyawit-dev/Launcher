@@ -262,7 +262,11 @@ fun <T> TvCenterCarousel(
             )
         }
 
-        for (index in visibleIndices) {
+        // Draw farthest cards first so the center card lands on top without per-layer zIndex.
+        val orderedIndices = visibleIndices.sortedByDescending { idx ->
+            abs(shortestCircularDelta(anchorIndex.toFloat(), idx.toFloat(), count))
+        }
+        for (index in orderedIndices) {
             val item = items[index]
             val isCenter = index == safeIndex
             val itemFocused = isCenter && hasFocus
@@ -277,42 +281,32 @@ fun <T> TvCenterCarousel(
                 val currentOnSelectedIndexChange by rememberUpdatedState(onSelectedIndexChange)
 
                 val placedModifier = Modifier
+                    .align(Alignment.Center)
                     .size(width = itemWidth, height = itemHeight)
-                    .layout { measurable, constraints ->
-                        val placeable = measurable.measure(constraints)
-                        layout(placeable.width, placeable.height) {
-                            val currentPos = ringPosition.value
-                            val delta = if (circular) {
-                                shortestCircularDelta(currentPos, index.toFloat(), count)
-                            } else {
-                                index.toFloat() - currentPos
-                            }
-                            val absDelta = abs(delta)
-                            val theta = delta * stepAngleRad
-                            val depthCos = cos(theta)
-                            val x = centerX + sin(theta) * ringRadiusX
-                            val tiltY = -sin(theta) * 26f
-                            val baseScale = (0.76f + 0.24f * depthCos).coerceIn(0.46f, 1.0f)
-                            val focusBoost = 1f + (spec.focusScale - 1f) * (1f - absDelta).coerceIn(0f, 1f)
-                            val cardScale = if (hasFocus) baseScale * focusBoost else baseScale
-                            val cardAlpha = when {
-                                absDelta <= 1.15f -> 1f
-                                absDelta <= 2.15f -> (1f - (absDelta - 1.15f) * 0.34f).coerceIn(0.62f, 1f)
-                                else -> (0.66f - (absDelta - 2.15f) * 0.9f).coerceIn(0f, 0.66f)
-                            }
-                            val layerZ = depthCos + if (absDelta < 0.5f) 2f else 0f
-
-                            placeable.placeWithLayer(
-                                x = x.roundToInt(),
-                                y = centerY,
-                                zIndex = layerZ,
-                            ) {
-                                scaleX = cardScale
-                                scaleY = cardScale
-                                rotationY = tiltY
-                                cameraDistance = perspectiveCameraDist
-                                alpha = cardAlpha
-                            }
+                    .graphicsLayer {
+                        // Draw phase only: reading ringPosition here repaints at animation
+                        // rate without re-measuring and re-laying-out every card per frame.
+                        val currentPos = ringPosition.value
+                        val delta = if (circular) {
+                            shortestCircularDelta(currentPos, index.toFloat(), count)
+                        } else {
+                            index.toFloat() - currentPos
+                        }
+                        val absDelta = abs(delta)
+                        val theta = delta * stepAngleRad
+                        val depthCos = cos(theta)
+                        translationX = sin(theta) * ringRadiusX
+                        rotationY = -sin(theta) * 26f
+                        cameraDistance = perspectiveCameraDist
+                        val baseScale = (0.76f + 0.24f * depthCos).coerceIn(0.46f, 1.0f)
+                        val focusBoost = 1f + (spec.focusScale - 1f) * (1f - absDelta).coerceIn(0f, 1f)
+                        val cardScale = if (hasFocus) baseScale * focusBoost else baseScale
+                        scaleX = cardScale
+                        scaleY = cardScale
+                        alpha = when {
+                            absDelta <= 1.15f -> 1f
+                            absDelta <= 2.15f -> (1f - (absDelta - 1.15f) * 0.34f).coerceIn(0.62f, 1f)
+                            else -> (0.66f - (absDelta - 2.15f) * 0.9f).coerceIn(0f, 0.66f)
                         }
                     }
                     .pointerInput(Unit) {
