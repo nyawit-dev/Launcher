@@ -114,6 +114,13 @@ class GithubAppUpdater(context: Context) : AppUpdater {
                 apk,
             )
             val intent = Intent(Intent.ACTION_VIEW).apply {
+                // Explicit system installer: a plain VIEW intent is intercepted by AirScreen
+                // (a default VIEW handler on this box) and never reaches the installer.
+                // Android 14's installer entry activity is InstallStart.
+                setClassName(
+                    "com.android.packageinstaller",
+                    "com.android.packageinstaller.InstallStart",
+                )
                 setDataAndType(uri, "application/vnd.android.package-archive")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
