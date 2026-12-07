@@ -94,6 +94,43 @@ adb shell pm enable com.google.android.tvlauncher
 
 In **Settings → Auto start**, choose an app to launch automatically once after TV boot (`RECEIVE_BOOT_COMPLETED` via `BootReceiver`). Some Android TV firmware versions restrict background activity launches; behavior depends on system OEM policies.
 
+## Home Theme Screenshots
+
+All **20 `ThemeStyle` variants**, captured on the actual app Home screen (`MainActivity`) on an
+Android TV API 29 emulator at 1280×720. Before each shot, `theme_style` in `appearance.xml` was
+set to the style below, `auto_theme_enabled` was `false`, the app was restarted, the saved style
+was read back, and `MainActivity` was verified as the focused screen. No extra screen was added.
+
+### Dark
+
+| Screenshot | `ThemeStyle` |
+|---|---|
+| [home-default-dark.png](docs/screenshots/home-default-dark.png) | `DEFAULT_DARK` |
+| [home-amoled-black.png](docs/screenshots/home-amoled-black.png) | `AMOLED_BLACK` |
+| [home-nordic-frost.png](docs/screenshots/home-nordic-frost.png) | `NORDIC_FROST` |
+| [home-glass-dark.png](docs/screenshots/home-glass-dark.png) | `GLASS_DARK` |
+| [home-cinema-noir.png](docs/screenshots/home-cinema-noir.png) | `CINEMA_NOIR` |
+| [home-comic-dark.png](docs/screenshots/home-comic-dark.png) | `COMIC_DARK` |
+| [home-cyber-neon.png](docs/screenshots/home-cyber-neon.png) | `CYBER_NEON` |
+| [home-retro-arcade.png](docs/screenshots/home-retro-arcade.png) | `RETRO_ARCADE` |
+| [home-antariksa.png](docs/screenshots/home-antariksa.png) | `ANTARIKSA` |
+| [home-sawit-estate.png](docs/screenshots/home-sawit-estate.png) | `SAWIT_ESTATE` |
+| [home-sunset-lounge.png](docs/screenshots/home-sunset-lounge.png) | `SUNSET_LOUNGE` |
+| [home-aqua-liquid.png](docs/screenshots/home-aqua-liquid.png) | `AQUA_LIQUID` |
+
+### Light
+
+| Screenshot | `ThemeStyle` |
+|---|---|
+| [home-default-light.png](docs/screenshots/home-default-light.png) | `DEFAULT_LIGHT` |
+| [home-nordic-snow.png](docs/screenshots/home-nordic-snow.png) | `NORDIC_SNOW` |
+| [home-glass-light.png](docs/screenshots/home-glass-light.png) | `GLASS_LIGHT` |
+| [home-crystal-prism.png](docs/screenshots/home-crystal-prism.png) | `CRYSTAL_PRISM` |
+| [home-comic-light.png](docs/screenshots/home-comic-light.png) | `COMIC_LIGHT` |
+| [home-warm-parchment.png](docs/screenshots/home-warm-parchment.png) | `WARM_PARCHMENT` |
+| [home-mint-breeze.png](docs/screenshots/home-mint-breeze.png) | `MINT_BREEZE` |
+| [home-sunset-day.png](docs/screenshots/home-sunset-day.png) | `SUNSET_DAY` |
+
 ## Development Architecture
 
 Every feature follows the same MVI flow:
