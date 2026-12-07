@@ -11,8 +11,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * The About screen's update loop: check GitHub Releases, download the newer APK, and hand it to
- * the system installer. One check/download at a time; leaving the screen cancels the work.
+ * The About screen's update loop, driven by the one primary button: check GitHub Releases,
+ * then — on a single tap — download the newer APK and open the system installer. When Android
+ * has not yet allowed installs from this app, the tap goes straight to the system settings
+ * toggle and the flow resumes by itself on return. One check/download at a time; leaving the
+ * screen cancels the work.
  */
 class UpdateViewModel(
     private val updater: AppUpdater,
@@ -23,23 +26,61 @@ class UpdateViewModel(
 
     override fun dispatch(intent: UpdateIntent) {
         when (intent) {
-            UpdateIntent.Started -> {
-                if (currentState.status == UpdateStatus.Idle) checkForUpdates()
-            }
-            UpdateIntent.CheckClicked -> {
-                setState { reduceUpdate(it, intent).state }
-                if (currentState.status == UpdateStatus.Checking) checkForUpdates()
-            }
-            UpdateIntent.DownloadClicked -> {
-                setState { reduceUpdate(it, intent).state }
-                downloadPending()
-            }
-            UpdateIntent.InstallClicked -> installDownloaded()
-            UpdateIntent.AllowInstallsClicked -> {
-                setState { reduceUpdate(it, intent).state }
-                updater.openUnknownSourcesSettings()
-            }
+            UpdateIntent.Started -> onStarted()
+            UpdateIntent.PrimaryClicked -> onPrimary()
         }
+    }
+
+    private fun onStarted() {
+        when (currentState.status) {
+            UpdateStatus.Idle -> checkForUpdates()
+            // Back from the system installer without installing (or from its failure):
+            // offer the install again instead of sitting in Installing forever.
+            UpdateStatus.Installing -> setState { it.copy(status = UpdateStatus.Downloaded) }
+            // Back from the install-settings toggle: continue automatically when allowed now.
+            UpdateStatus.NeedsInstallPermission -> {
+                if (updater.canRequestInstalls()) resumeAfterPermission()
+            }
+            else -> Unit
+        }
+    }
+
+    private fun onPrimary() {
+        val before = currentState
+        setState { reduceUpdate(it, UpdateIntent.PrimaryClicked).state }
+        when (before.status) {
+            UpdateStatus.Idle, UpdateStatus.UpToDate -> checkForUpdates()
+            UpdateStatus.Available -> startUpdate()
+            UpdateStatus.Downloaded -> installDownloaded()
+            UpdateStatus.NeedsInstallPermission -> updater.openUnknownSourcesSettings()
+            UpdateStatus.Error -> when (before.error) {
+                UpdateError.Download -> startUpdate()
+                UpdateError.Install -> installDownloaded()
+                else -> checkForUpdates()
+            }
+            UpdateStatus.Checking,
+            UpdateStatus.Downloading,
+            UpdateStatus.Installing,
+            -> Unit
+        }
+    }
+
+    private fun resumeAfterPermission() {
+        if (currentState.downloadedPath != null) {
+            installDownloaded()
+        } else {
+            startUpdate()
+        }
+    }
+
+    /** Permission first: without it, go straight to the system toggle and resume on return. */
+    private fun startUpdate() {
+        if (!updater.canRequestInstalls()) {
+            setState { it.copy(status = UpdateStatus.NeedsInstallPermission, error = null) }
+            updater.openUnknownSourcesSettings()
+            return
+        }
+        downloadPending()
     }
 
     private fun checkForUpdates() {
@@ -82,6 +123,7 @@ class UpdateViewModel(
         val info = pendingUpdate ?: return
         if (working?.isActive == true) return
         working = viewModelScope.launch {
+            setState { it.copy(status = UpdateStatus.Downloading, progressPercent = 0, error = null) }
             try {
                 val file = updater.download(info) { percent ->
                     setState { it.copy(status = UpdateStatus.Downloading, progressPercent = percent) }
@@ -94,6 +136,8 @@ class UpdateViewModel(
                         error = null,
                     )
                 }
+                // No second tap: hand straight over to the system installer.
+                installDownloaded()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -110,11 +154,16 @@ class UpdateViewModel(
             return
         }
         viewModelScope.launch {
+            setState { it.copy(status = UpdateStatus.Installing, error = null) }
             try {
                 when (updater.install(file)) {
                     InstallOutcome.Launched -> Unit
-                    InstallOutcome.NeedsUnknownSourcesPermission ->
-                        setState { it.copy(status = UpdateStatus.NeedsInstallPermission, error = null) }
+                    InstallOutcome.NeedsUnknownSourcesPermission -> {
+                        setState {
+                            it.copy(status = UpdateStatus.NeedsInstallPermission, error = null)
+                        }
+                        updater.openUnknownSourcesSettings()
+                    }
                     InstallOutcome.Failed ->
                         setState { it.copy(status = UpdateStatus.Error, error = UpdateError.Install) }
                 }

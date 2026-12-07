@@ -135,10 +135,11 @@
     <string name="update_up_to_date">You\'re on the latest version.</string>
     <string name="update_available">Version %1$s is available.</string>
     <string name="update_whats_new">What\'s new</string>
-    <string name="update_download">Download update</string>
     <string name="update_downloading">Downloading… %1$d%%</string>
     <string name="update_downloaded">Downloaded. Tap Install and confirm the system installer prompt.</string>
     <string name="update_install">Install update</string>
+    <string name="update_now">Update now</string>
+    <string name="update_opening_installer">Opening installer…</string>
     <string name="update_allow_installs">Installs from this app are not allowed yet. Allow them, then tap Install again.</string>
     <string name="update_open_install_settings">Open install settings</string>
     <string name="update_error_check">Couldn\'t check for updates. Check the connection and try again.</string>

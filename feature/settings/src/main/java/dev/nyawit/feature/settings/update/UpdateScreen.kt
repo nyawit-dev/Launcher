@@ -111,6 +111,11 @@ fun UpdateSection(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            UpdateStatus.Installing -> Text(
+                text = stringResource(R.string.update_opening_installer),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
             UpdateStatus.NeedsInstallPermission -> Text(
                 text = stringResource(R.string.update_allow_installs),
                 style = MaterialTheme.typography.bodyLarge,
@@ -129,22 +134,26 @@ fun UpdateSection(
             )
         }
 
-        val action: Pair<Int, UpdateIntent>? = when (state.status) {
-            UpdateStatus.Idle, UpdateStatus.UpToDate -> R.string.update_check to UpdateIntent.CheckClicked
-            UpdateStatus.Available -> R.string.update_download to UpdateIntent.DownloadClicked
-            UpdateStatus.Downloaded -> R.string.update_install to UpdateIntent.InstallClicked
+        // One persistent tile across every status — same slot, so D-pad focus stays on it
+        // through checking, downloading, and installing instead of falling back to the rail.
+        // The ViewModel decides what a press means in the current status.
+        val actionLabel = when (state.status) {
+            UpdateStatus.Idle, UpdateStatus.UpToDate -> stringResource(R.string.update_check)
+            UpdateStatus.Checking -> stringResource(R.string.update_checking)
+            UpdateStatus.Available -> stringResource(R.string.update_now)
+            UpdateStatus.Downloading ->
+                stringResource(R.string.update_downloading, state.progressPercent)
+            UpdateStatus.Downloaded -> stringResource(R.string.update_install)
+            UpdateStatus.Installing -> stringResource(R.string.update_opening_installer)
             UpdateStatus.NeedsInstallPermission ->
-                R.string.update_open_install_settings to UpdateIntent.AllowInstallsClicked
-            UpdateStatus.Error -> R.string.update_retry to UpdateIntent.CheckClicked
-            UpdateStatus.Checking, UpdateStatus.Downloading -> null
+                stringResource(R.string.update_open_install_settings)
+            UpdateStatus.Error -> stringResource(R.string.update_retry)
         }
-        if (action != null) {
-            UpdateActionTile(
-                text = stringResource(action.first),
-                shape = RoundedCornerShape(minOf(spec.cornerDp, 12).dp),
-                onClick = { onIntent(action.second) },
-            )
-        }
+        UpdateActionTile(
+            text = actionLabel,
+            shape = RoundedCornerShape(minOf(spec.cornerDp, 12).dp),
+            onClick = { onIntent(UpdateIntent.PrimaryClicked) },
+        )
     }
 }
 

@@ -42,6 +42,9 @@ interface AppUpdater {
     /** Opens the system installer for a downloaded [apk]. */
     suspend fun install(apk: File): InstallOutcome
 
+    /** Whether Android currently allows this app to request package installs. */
+    fun canRequestInstalls(): Boolean
+
     /** Opens the system settings screen that allows installs from this app. */
     fun openUnknownSourcesSettings()
 }

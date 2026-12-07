@@ -11,23 +11,17 @@ fun reduceUpdate(
     state: UpdateState,
     intent: UpdateIntent,
 ): Transition<UpdateState, UpdateEffect> = when (intent) {
-    UpdateIntent.Started, UpdateIntent.InstallClicked -> Transition(state)
-    UpdateIntent.CheckClicked ->
-        if (state.status == UpdateStatus.Checking || state.status == UpdateStatus.Downloading) {
-            Transition(state)
-        } else {
-            Transition(state.copy(status = UpdateStatus.Checking, error = null))
-        }
-    UpdateIntent.DownloadClicked ->
-        if (state.status == UpdateStatus.Available) {
+    UpdateIntent.Started -> Transition(state)
+    UpdateIntent.PrimaryClicked -> when (state.status) {
+        UpdateStatus.Available ->
             Transition(state.copy(status = UpdateStatus.Downloading, progressPercent = 0, error = null))
-        } else {
-            Transition(state)
-        }
-    UpdateIntent.AllowInstallsClicked ->
-        if (state.status == UpdateStatus.NeedsInstallPermission) {
-            Transition(state.copy(status = UpdateStatus.Downloaded))
-        } else {
-            Transition(state)
-        }
+        UpdateStatus.Idle, UpdateStatus.UpToDate, UpdateStatus.Error ->
+            Transition(state.copy(status = UpdateStatus.Checking, error = null))
+        UpdateStatus.Checking,
+        UpdateStatus.Downloading,
+        UpdateStatus.Downloaded,
+        UpdateStatus.Installing,
+        UpdateStatus.NeedsInstallPermission,
+        -> Transition(state)
+    }
 }

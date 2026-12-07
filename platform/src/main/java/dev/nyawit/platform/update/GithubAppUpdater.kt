@@ -102,6 +102,10 @@ class GithubAppUpdater(context: Context) : AppUpdater {
             file
         }
 
+    override fun canRequestInstalls(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            appContext.packageManager.canRequestPackageInstalls()
+
     override suspend fun install(apk: File): InstallOutcome {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !appContext.packageManager.canRequestPackageInstalls()

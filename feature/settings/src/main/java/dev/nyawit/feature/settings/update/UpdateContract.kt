@@ -13,6 +13,7 @@ enum class UpdateStatus {
     Available,
     Downloading,
     Downloaded,
+    Installing,
     NeedsInstallPermission,
     Error,
 }
@@ -38,17 +39,11 @@ sealed interface UpdateIntent : UiIntent {
     /** The update section was shown: check once, quietly. */
     data object Started : UpdateIntent
 
-    /** The user asked to check again. */
-    data object CheckClicked : UpdateIntent
-
-    /** The user asked to download the available update. */
-    data object DownloadClicked : UpdateIntent
-
-    /** The user asked to install the downloaded APK. */
-    data object InstallClicked : UpdateIntent
-
-    /** The user agreed to allow installs from this app in system settings. */
-    data object AllowInstallsClicked : UpdateIntent
+    /**
+     * The one primary button was pressed. What it means depends on the status: check again,
+     * start (or resume) the download, open the installer, or open install settings.
+     */
+    data object PrimaryClicked : UpdateIntent
 }
 
 sealed interface UpdateEffect : UiEffect

@@ -135,10 +135,11 @@
     <string name="update_up_to_date">Kamu sudah memakai versi terbaru.</string>
     <string name="update_available">Versi %1$s tersedia.</string>
     <string name="update_whats_new">Yang baru</string>
-    <string name="update_download">Unduh pembaruan</string>
     <string name="update_downloading">Mengunduh… %1$d%%</string>
     <string name="update_downloaded">Sudah diunduh. Ketuk Pasang lalu konfirmasi di installer sistem.</string>
     <string name="update_install">Pasang pembaruan</string>
+    <string name="update_now">Update sekarang</string>
+    <string name="update_opening_installer">Membuka installer…</string>
     <string name="update_allow_installs">Instalasi dari aplikasi ini belum diizinkan. Izinkan dulu, lalu ketuk Pasang lagi.</string>
     <string name="update_open_install_settings">Buka pengaturan pemasangan</string>
     <string name="update_error_check">Tidak bisa memeriksa pembaruan. Periksa koneksi lalu coba lagi.</string>
