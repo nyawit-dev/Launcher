@@ -5,10 +5,12 @@ import android.content.Context
 import dev.nyawit.domain.account.GoogleAccount
 import dev.nyawit.domain.account.GoogleAccountStore
 import dev.nyawit.platform.preferences.changes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 
 /**
  * Reads the device's signed-in Google account when visible to the app via [AccountManager],
@@ -24,6 +26,8 @@ class AndroidGoogleAccountStore(context: Context) : GoogleAccountStore {
     override fun observe(): Flow<GoogleAccount?> =
         combine(preferences.changes(), refreshTick) { _, _ -> readAccount() }
             .distinctUntilChanged()
+            // AccountManager is a binder call; keep it off the collector's (main) thread.
+            .flowOn(Dispatchers.IO)
 
     override fun setAccount(email: String?) {
         val cleaned = email?.trim()?.takeIf { it.isNotEmpty() }

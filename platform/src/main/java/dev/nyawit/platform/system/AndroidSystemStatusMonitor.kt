@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import dev.nyawit.domain.system.NetworkType
 import dev.nyawit.domain.system.SystemStatus
 import dev.nyawit.domain.system.SystemStatusMonitor
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +36,9 @@ class AndroidSystemStatusMonitor(context: Context) : SystemStatusMonitor {
 
     override fun observe(): Flow<SystemStatus> = callbackFlow {
         fun emitSnapshot() {
-            trySend(readSnapshot())
+            // Connectivity/TV-input reads are binder calls; callbacks arrive on main/binder
+            // threads, so snapshot on IO instead of blocking the frame that triggered them.
+            launch(Dispatchers.IO) { trySend(readSnapshot()) }
         }
 
         val networkCallback = object : ConnectivityManager.NetworkCallback() {

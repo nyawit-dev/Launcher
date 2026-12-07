@@ -11,52 +11,46 @@ import dev.nyawit.domain.clock.Clock
 import dev.nyawit.domain.pictures.WallpaperSettings
 import dev.nyawit.domain.system.SystemStatusMonitor
 import dev.nyawit.domain.update.AppUpdater
-import dev.nyawit.platform.account.AndroidGoogleAccountStore
-import dev.nyawit.platform.appearance.PreferencesAppearanceSettings
 import dev.nyawit.platform.apps.AppArtworks
-import dev.nyawit.platform.apps.PackageManagerInstalledApps
-import dev.nyawit.platform.apps.PreferencesAppArrangements
-import dev.nyawit.platform.apps.PreferencesAppCustomizations
-import dev.nyawit.platform.apps.PreferencesAutoStart
-import dev.nyawit.platform.clock.AndroidClock
-import dev.nyawit.platform.pictures.PreferencesWallpaperSettings
 import dev.nyawit.platform.pictures.WallpaperImages
-import dev.nyawit.platform.system.AndroidSystemStatusMonitor
-import dev.nyawit.platform.update.GithubAppUpdater
+import org.koin.core.KoinApplication
+import org.koin.core.context.koinApplication
 
 /**
- * Composition root: the only place that creates adapters and decides which implementation
- * backs each domain port. Everything is created on first use, so startup only pays for what
- * the first screen needs.
+ * Composition root: owns the Koin container ([appModule]) and hands each screen its adapters.
+ * The surface is what it was before Koin — every property resolves the same singleton the
+ * container creates on first use, so startup only pays for what the first screen needs.
  */
 class AppGraph(context: Context) {
 
-    private val appContext: Context = context.applicationContext
+    private val koinApp: KoinApplication = koinApplication {
+        modules(appModule(context.applicationContext))
+    }
 
-    val installedApps: InstalledApps by lazy { PackageManagerInstalledApps(appContext) }
+    val installedApps: InstalledApps by lazy { koinApp.koin.get() }
 
-    val clock: Clock by lazy { AndroidClock(appContext) }
+    val clock: Clock by lazy { koinApp.koin.get() }
 
-    val appearanceSettings: AppearanceSettings by lazy { PreferencesAppearanceSettings(appContext) }
+    val appearanceSettings: AppearanceSettings by lazy { koinApp.koin.get() }
 
-    val appArrangements: AppArrangements by lazy { PreferencesAppArrangements(appContext) }
+    val appArrangements: AppArrangements by lazy { koinApp.koin.get() }
 
-    val appCustomizations: AppCustomizations by lazy { PreferencesAppCustomizations(appContext) }
+    val appCustomizations: AppCustomizations by lazy { koinApp.koin.get() }
 
-    val wallpaperSettings: WallpaperSettings by lazy { PreferencesWallpaperSettings(appContext) }
+    val wallpaperSettings: WallpaperSettings by lazy { koinApp.koin.get() }
 
-    val autoStartSettings: AutoStartSettings by lazy { PreferencesAutoStart(appContext) }
+    val autoStartSettings: AutoStartSettings by lazy { koinApp.koin.get() }
 
-    val googleAccountStore: GoogleAccountStore by lazy { AndroidGoogleAccountStore(appContext) }
+    val googleAccountStore: GoogleAccountStore by lazy { koinApp.koin.get() }
 
-    val systemStatusMonitor: SystemStatusMonitor by lazy { AndroidSystemStatusMonitor(appContext) }
+    val systemStatusMonitor: SystemStatusMonitor by lazy { koinApp.koin.get() }
 
     /** Checks GitHub Releases for a newer build, downloads it, and opens the system installer. */
-    val appUpdater: AppUpdater by lazy { GithubAppUpdater(appContext) }
+    val appUpdater: AppUpdater by lazy { koinApp.koin.get() }
 
     /** Draws the wallpaper from the picture the user chose. */
-    val wallpaperImages: WallpaperImages by lazy { WallpaperImages(appContext) }
+    val wallpaperImages: WallpaperImages by lazy { koinApp.koin.get() }
 
     /** Loads cached app icons and TV banners without requiring extra permissions. */
-    val appArtworks: AppArtworks by lazy { AppArtworks(appContext) }
+    val appArtworks: AppArtworks by lazy { koinApp.koin.get() }
 }
