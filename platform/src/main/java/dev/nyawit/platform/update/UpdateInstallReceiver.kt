@@ -26,6 +26,23 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             val cache = context?.cacheDir ?: return@runCatching
             File(cache, "update-install-result.txt").appendText("$line\n")
         }
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            // The session needs the user to confirm in the system installer UI, which
+            // arrives inside this broadcast — launch it, or the install silently stalls.
+            val confirmation = intent?.getParcelableExtra(
+                PackageInstaller.EXTRA_INTENT,
+                Intent::class.java,
+            )
+            confirmIntent(confirmation, context)
+        }
+    }
+
+    private fun confirmIntent(confirmation: Intent?, context: Context?) {
+        if (confirmation == null || context == null) return
+        runCatching {
+            confirmation.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(confirmation)
+        }
     }
 
     private companion object {
