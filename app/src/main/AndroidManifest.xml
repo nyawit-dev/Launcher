@@ -78,16 +78,14 @@
             </intent-filter>
         </receiver>
 
-        <!-- Shares a downloaded update APK with the system installer (GithubAppUpdater). -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
+        <!-- Receives the in-app update's PackageInstaller session result (GithubAppUpdater). -->
+        <receiver
+            android:name="dev.nyawit.platform.update.UpdateInstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="dev.nyawit.launcher.UPDATE_INSTALL_RESULT" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

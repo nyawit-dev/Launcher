@@ -1,12 +1,13 @@
 package dev.nyawit.platform.update
 
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import androidx.core.content.FileProvider
 import dev.nyawit.domain.update.AppUpdateInfo
 import dev.nyawit.domain.update.AppUpdater
 import dev.nyawit.domain.update.InstallOutcome
@@ -107,26 +108,41 @@ class GithubAppUpdater(context: Context) : AppUpdater {
         ) {
             return InstallOutcome.NeedsUnknownSourcesPermission
         }
+        // Session API, not a VIEW intent: on this box a VIEW for an APK is intercepted by
+        // AirScreen (a default VIEW handler), so the confirmation must come from a session
+        // the system installer presents itself.
+        val installer = appContext.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+            .apply { setAppPackageName(appContext.packageName) }
+        var sessionId = -1
         return try {
-            val uri = FileProvider.getUriForFile(
-                appContext,
-                "${appContext.packageName}.fileprovider",
-                apk,
-            )
-            val intent = Intent(Intent.ACTION_VIEW).apply {
-                // Explicit system installer: a plain VIEW intent is intercepted by AirScreen
-                // (a default VIEW handler on this box) and never reaches the installer.
-                // Android 14's installer entry activity is InstallStart.
-                setClassName(
-                    "com.android.packageinstaller",
-                    "com.android.packageinstaller.InstallStart",
+            sessionId = installer.createSession(params)
+            installer.openSession(sessionId).use { session ->
+                apk.inputStream().use { input ->
+                    session.openWrite("update.apk", 0, -1).use { out ->
+                        input.copyTo(out)
+                        session.fsync(out)
+                    }
+                }
+                val resultIntent = Intent(ACTION_INSTALL_RESULT)
+                    .setPackage(appContext.packageName)
+                val pendingResult = PendingIntent.getBroadcast(
+                    appContext,
+                    0,
+                    resultIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
                 )
-                setDataAndType(uri, "application/vnd.android.package-archive")
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                session.commit(pendingResult.intentSender)
             }
-            appContext.startActivity(intent)
             InstallOutcome.Launched
         } catch (e: Exception) {
+            if (sessionId >= 0) {
+                try {
+                    installer.abandonSession(sessionId)
+                } catch (_: Exception) {
+                    // Session already gone (committed or abandoned); nothing to clean up.
+                }
+            }
             InstallOutcome.Failed
         }
     }
@@ -172,6 +188,7 @@ class GithubAppUpdater(context: Context) : AppUpdater {
     }
 
     private companion object {
+        const val ACTION_INSTALL_RESULT = "dev.nyawit.launcher.UPDATE_INSTALL_RESULT"
         const val LATEST_RELEASE_URL =
             "https://api.github.com/repos/nyawit-dev/launcher-tv/releases/latest"
         const val USER_AGENT = "NyawitLauncher (Android TV; GitHub releases update check)"
