@@ -27,6 +27,8 @@ import dev.nyawit.domain.apps.InstalledApp
 import dev.nyawit.feature.home.HomeRoute
 import dev.nyawit.feature.home.HomeViewModel
 import dev.nyawit.feature.settings.AboutScreen
+import dev.nyawit.feature.settings.update.UpdateRoute
+import dev.nyawit.feature.settings.update.UpdateViewModel
 import dev.nyawit.feature.settings.AutoStartRoute
 import dev.nyawit.feature.settings.AutoStartViewModel
 import dev.nyawit.feature.settings.SearchRoute
@@ -262,10 +264,19 @@ private fun ScreenContent(
                         SettingsEntry.ABOUT -> {
                             val appearance by graph.appearanceSettings.observe()
                                 .collectAsStateWithLifecycle(initialValue = Appearance.Default)
-                            AboutScreen(
-                                versionName = versionName,
-                                themeAppearance = appearance.effectiveTheme(),
+                            val updateViewModel: UpdateViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    UpdateViewModel(graph.appUpdater)
+                                },
                             )
+                            UpdateRoute(viewModel = updateViewModel) { state, dispatch ->
+                                AboutScreen(
+                                    versionName = versionName,
+                                    themeAppearance = appearance.effectiveTheme(),
+                                    updateState = state,
+                                    onUpdateIntent = dispatch,
+                                )
+                            }
                         }
                     }
                 },

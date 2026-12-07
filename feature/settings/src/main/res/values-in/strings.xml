@@ -125,5 +125,23 @@
     <string name="about_title">Tentang</string>
     <string name="about_version">Nyawit Launcher %1$s</string>
     <string name="about_active_theme">Tema aktif: %1$s</string>
-    <string name="about_credits">Peluncur TV ringan tanpa izin berlebih, dibangun dengan Compose, MVI, dan multi-tema.</string>
+    <string name="about_credits">Peluncur TV ringan, dibangun dengan Compose, MVI, dan multi-tema.</string>
+    <!-- Pembaruan dalam aplikasi (layar Tentang): periksa GitHub Releases, unduh, dan pasang. -->
+    <string name="update_title">Update aplikasi</string>
+    <string name="update_idle_hint">Periksa GitHub Releases untuk versi terbaru.</string>
+    <string name="update_check">Periksa pembaruan</string>
+    <string name="update_retry">Coba lagi</string>
+    <string name="update_checking">Memeriksa GitHub Releases…</string>
+    <string name="update_up_to_date">Kamu sudah memakai versi terbaru.</string>
+    <string name="update_available">Versi %1$s tersedia.</string>
+    <string name="update_whats_new">Yang baru</string>
+    <string name="update_download">Unduh pembaruan</string>
+    <string name="update_downloading">Mengunduh… %1$d%%</string>
+    <string name="update_downloaded">Sudah diunduh. Ketuk Pasang lalu konfirmasi di installer sistem.</string>
+    <string name="update_install">Pasang pembaruan</string>
+    <string name="update_allow_installs">Instalasi dari aplikasi ini belum diizinkan. Izinkan dulu, lalu ketuk Pasang lagi.</string>
+    <string name="update_open_install_settings">Buka pengaturan pemasangan</string>
+    <string name="update_error_check">Tidak bisa memeriksa pembaruan. Periksa koneksi lalu coba lagi.</string>
+    <string name="update_error_download">Pengunduhan gagal. Silakan coba lagi.</string>
+    <string name="update_error_install">Tidak bisa membuka installer. Silakan coba lagi.</string>
 </resources>

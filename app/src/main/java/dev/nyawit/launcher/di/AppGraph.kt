@@ -10,6 +10,7 @@ import dev.nyawit.domain.apps.InstalledApps
 import dev.nyawit.domain.clock.Clock
 import dev.nyawit.domain.pictures.WallpaperSettings
 import dev.nyawit.domain.system.SystemStatusMonitor
+import dev.nyawit.domain.update.AppUpdater
 import dev.nyawit.platform.account.AndroidGoogleAccountStore
 import dev.nyawit.platform.appearance.PreferencesAppearanceSettings
 import dev.nyawit.platform.apps.AppArtworks
@@ -21,6 +22,7 @@ import dev.nyawit.platform.clock.AndroidClock
 import dev.nyawit.platform.pictures.PreferencesWallpaperSettings
 import dev.nyawit.platform.pictures.WallpaperImages
 import dev.nyawit.platform.system.AndroidSystemStatusMonitor
+import dev.nyawit.platform.update.GithubAppUpdater
 
 /**
  * Composition root: the only place that creates adapters and decides which implementation
@@ -48,6 +50,9 @@ class AppGraph(context: Context) {
     val googleAccountStore: GoogleAccountStore by lazy { AndroidGoogleAccountStore(appContext) }
 
     val systemStatusMonitor: SystemStatusMonitor by lazy { AndroidSystemStatusMonitor(appContext) }
+
+    /** Checks GitHub Releases for a newer build, downloads it, and opens the system installer. */
+    val appUpdater: AppUpdater by lazy { GithubAppUpdater(appContext) }
 
     /** Draws the wallpaper from the picture the user chose. */
     val wallpaperImages: WallpaperImages by lazy { WallpaperImages(appContext) }
