@@ -1,0 +1,129 @@
+<resources>
+    <!-- Setelan -->
+    <string name="settings_title">Setelan</string>
+    <string name="settings_subtitle">Atur tampilan TV</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_appearance_summary">20 gaya gelap &amp; terang</string>
+    <string name="settings_hide_apps">Sembunyikan</string>
+    <string name="settings_hide_apps_summary">Pilih aplikasi beranda</string>
+    <string name="settings_wallpaper">Wallpaper</string>
+    <string name="settings_wallpaper_summary">Gambar, blur &amp; redup</string>
+    <string name="settings_search">Cari aplikasi</string>
+    <string name="settings_search_summary">Temukan aplikasi terpasang</string>
+    <string name="settings_auto_start">Mulai otomatis</string>
+    <string name="settings_auto_start_summary">Buka app saat TV nyala</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_about_summary">Versi &amp; info tema</string>
+
+    <!-- Tampilan -->
+    <string name="appearance_title">Studio Tampilan</string>
+    <string name="appearance_style">Gaya tema</string>
+    <string name="appearance_auto_theme">Jadwal siang / malam</string>
+    <string name="appearance_auto_theme_on">Otomatis (06:00–18:00)</string>
+    <string name="appearance_auto_theme_off">Manual</string>
+    <string name="appearance_auto_day_badge">Siang: %1$s</string>
+    <string name="appearance_auto_night_badge">Malam: %1$s</string>
+    <string name="appearance_sort_order">Urutan aplikasi</string>
+    <string name="appearance_sort_custom">Kustom</string>
+    <string name="appearance_sort_recent">Terakhir dibuka</string>
+    <string name="appearance_sort_name">A–Z</string>
+    <string name="appearance_tile_style">Gaya kartu</string>
+    <string name="appearance_tile_auto">Otomatis</string>
+    <string name="appearance_tile_icon">Kartu ikon</string>
+    <string name="appearance_tile_monogram">Monogram</string>
+    <string name="appearance_tile_compact">Ringkas</string>
+    <string name="appearance_app_names">Nama aplikasi</string>
+    <string name="appearance_app_names_on">Tampilkan semua nama</string>
+    <string name="appearance_app_names_off">Hanya kartu fokus</string>
+    <string name="appearance_tile_size">Ukuran kartu</string>
+    <string name="appearance_tile_small">Kecil</string>
+    <string name="appearance_tile_medium">Sedang</string>
+    <string name="appearance_tile_large">Besar</string>
+    <string name="appearance_clock_style">Gaya jam</string>
+    <string name="appearance_clock_compact">Ringkas</string>
+    <string name="appearance_clock_editorial">Editorial</string>
+    <string name="appearance_clock_hidden">Tersembunyi</string>
+    <string name="appearance_preview">Pratinjau Langsung</string>
+
+    <!-- Kategori tema -->
+    <string name="style_cat_all">Semua</string>
+    <string name="style_cat_dark">Gelap</string>
+    <string name="style_cat_light">Terang</string>
+
+    <!-- Karakteristik gaya -->
+    <string name="trait_finish_solid">Solid Bersih</string>
+    <string name="trait_finish_glass">Kaca Buram</string>
+    <string name="trait_finish_ink">Tinta Komik</string>
+    <string name="trait_finish_neon">Garis Neon</string>
+    <string name="trait_type_modern">Sans</string>
+    <string name="trait_type_comic">Tebal</string>
+    <string name="trait_type_mono">Mono</string>
+    <string name="trait_type_serif">Serif</string>
+    <string name="trait_corner">Radius %1$ddp</string>
+
+    <!-- Gaya tema -->
+    <string name="style_default_dark">Obsidian Slate</string>
+    <string name="style_default_light">Cloud Paper</string>
+    <string name="style_amole_black">Pitch OLED</string>
+    <string name="style_nordic_frost">Nordic Slate</string>
+    <string name="style_nordic_snow">Nordic Snow</string>
+    <string name="style_glass_dark">Liquid Glass</string>
+    <string name="style_glass_light">Frosted Day</string>
+    <string name="style_aqua_liquid">Aqua Liquid</string>
+    <string name="style_crystal_prism">Crystal Prism</string>
+    <string name="style_cinema_noir">Cinema Noir</string>
+    <string name="style_comic_dark">Comic Ink Dark</string>
+    <string name="style_comic_light">Comic Paper</string>
+    <string name="style_cyber_neon">Cyber Neon</string>
+    <string name="style_retro_arcade">Retro CRT</string>
+    <string name="style_antariksa">Antariksa</string>
+    <string name="style_sawit_estate">Sawit Signature</string>
+    <string name="style_sunset_lounge">Dusk Horizon</string>
+    <string name="style_warm_parchment">Warm Parchment</string>
+    <string name="style_mint_breeze">Mint Breeze</string>
+    <string name="style_sunset_day">Peach Horizon</string>
+
+    <!-- Sembunyikan aplikasi -->
+    <string name="hide_apps_title">Sembunyikan aplikasi</string>
+    <string name="hide_apps_hidden">Disembunyikan</string>
+    <string name="hide_apps_shown">Ditampilkan</string>
+
+    <!-- Wallpaper -->
+    <string name="wallpaper_title">Wallpaper &amp; Ambient</string>
+    <string name="wallpaper_choose">Pilih gambar</string>
+    <string name="wallpaper_clear">Hapus wallpaper</string>
+    <string name="wallpaper_presets">Preset bawaan</string>
+    <string name="wallpaper_preset_active">Preset aktif: %1$s</string>
+    <string name="wallpaper_preset_aurora">Aurora</string>
+    <string name="wallpaper_preset_midnight">Tengah Malam</string>
+    <string name="wallpaper_preset_horizon">Cakrawala</string>
+    <string name="wallpaper_preset_grid">Kisi Geo</string>
+    <string name="wallpaper_dim">Keredupan latar: %1$d%%</string>
+    <string name="wallpaper_less_dim">Lebih terang (-20%)</string>
+    <string name="wallpaper_more_dim">Lebih redup (+20%)</string>
+    <string name="wallpaper_blur">Blur wallpaper: %1$ddp</string>
+    <string name="wallpaper_blur_dp">%1$ddp</string>
+    <string name="wallpaper_off">Mati</string>
+    <string name="wallpaper_ambient">Jam ambient saat diam</string>
+    <string name="wallpaper_ambient_mins">%1$d mnt</string>
+    <string name="wallpaper_none">Memakai latar bawaan tema aktif</string>
+    <string name="wallpaper_chosen">Gambar kustom sedang aktif</string>
+
+    <!-- Pencarian -->
+    <string name="search_title">Cari aplikasi</string>
+    <string name="search_hint">Ketik nama aplikasi…</string>
+    <string name="search_no_results">Tidak ada aplikasi yang cocok</string>
+    <string name="search_filter_all">Semua</string>
+    <string name="search_filter_tv">Aplikasi TV</string>
+    <string name="search_filter_other">Lainnya</string>
+
+    <!-- Mulai otomatis -->
+    <string name="auto_start_title">Mulai otomatis</string>
+    <string name="auto_start_none">Tidak ada</string>
+
+    <!-- Tentang -->
+    <string name="about_title">Tentang</string>
+    <string name="about_version">Nyawit Launcher %1$s</string>
+    <string name="about_active_theme">Tema aktif: %1$s</string>
+    <string name="about_credits">Peluncur TV ringan tanpa izin berlebih, dibangun dengan Compose, MVI, dan multi-tema.</string>
+</resources>

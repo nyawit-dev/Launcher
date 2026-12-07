@@ -1,0 +1,129 @@
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Customize your TV</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_summary">20 dark &amp; light styles</string>
+    <string name="settings_hide_apps">Hide apps</string>
+    <string name="settings_hide_apps_summary">Show or hide apps</string>
+    <string name="settings_wallpaper">Wallpaper</string>
+    <string name="settings_wallpaper_summary">Picture, blur &amp; dim</string>
+    <string name="settings_search">Search apps</string>
+    <string name="settings_search_summary">Find installed apps</string>
+    <string name="settings_auto_start">Auto start</string>
+    <string name="settings_auto_start_summary">Launch app on boot</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_summary">Version &amp; theme</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">Appearance Studio</string>
+    <string name="appearance_style">Theme style</string>
+    <string name="appearance_auto_theme">Day / night schedule</string>
+    <string name="appearance_auto_theme_on">Auto (06:00–18:00)</string>
+    <string name="appearance_auto_theme_off">Manual</string>
+    <string name="appearance_auto_day_badge">Day: %1$s</string>
+    <string name="appearance_auto_night_badge">Night: %1$s</string>
+    <string name="appearance_sort_order">App sort order</string>
+    <string name="appearance_sort_custom">Custom</string>
+    <string name="appearance_sort_recent">Recent</string>
+    <string name="appearance_sort_name">A–Z</string>
+    <string name="appearance_tile_style">Tile style</string>
+    <string name="appearance_tile_auto">Auto</string>
+    <string name="appearance_tile_icon">Icon card</string>
+    <string name="appearance_tile_monogram">Monogram</string>
+    <string name="appearance_tile_compact">Compact</string>
+    <string name="appearance_app_names">App names</string>
+    <string name="appearance_app_names_on">Show every name</string>
+    <string name="appearance_app_names_off">Only focused tile</string>
+    <string name="appearance_tile_size">Tile size</string>
+    <string name="appearance_tile_small">Small</string>
+    <string name="appearance_tile_medium">Medium</string>
+    <string name="appearance_tile_large">Large</string>
+    <string name="appearance_clock_style">Clock style</string>
+    <string name="appearance_clock_compact">Compact</string>
+    <string name="appearance_clock_editorial">Editorial</string>
+    <string name="appearance_clock_hidden">Hidden</string>
+    <string name="appearance_preview">Live Preview</string>
+
+    <!-- Style categories -->
+    <string name="style_cat_all">All</string>
+    <string name="style_cat_dark">Dark</string>
+    <string name="style_cat_light">Light</string>
+
+    <!-- Style traits -->
+    <string name="trait_finish_solid">Clean Solid</string>
+    <string name="trait_finish_glass">Frosted Glass</string>
+    <string name="trait_finish_ink">Comic Ink</string>
+    <string name="trait_finish_neon">Neon Edge</string>
+    <string name="trait_type_modern">Sans</string>
+    <string name="trait_type_comic">Bold</string>
+    <string name="trait_type_mono">Mono</string>
+    <string name="trait_type_serif">Serif</string>
+    <string name="trait_corner">%1$ddp radius</string>
+
+    <!-- Theme styles -->
+    <string name="style_default_dark">Obsidian Slate</string>
+    <string name="style_default_light">Cloud Paper</string>
+    <string name="style_amole_black">Pitch OLED</string>
+    <string name="style_nordic_frost">Nordic Slate</string>
+    <string name="style_nordic_snow">Nordic Snow</string>
+    <string name="style_glass_dark">Liquid Glass</string>
+    <string name="style_glass_light">Frosted Day</string>
+    <string name="style_aqua_liquid">Aqua Liquid</string>
+    <string name="style_crystal_prism">Crystal Prism</string>
+    <string name="style_cinema_noir">Cinema Noir</string>
+    <string name="style_comic_dark">Comic Ink Dark</string>
+    <string name="style_comic_light">Comic Paper</string>
+    <string name="style_cyber_neon">Cyber Neon</string>
+    <string name="style_retro_arcade">Retro CRT</string>
+    <string name="style_antariksa">Antariksa</string>
+    <string name="style_sawit_estate">Sawit Signature</string>
+    <string name="style_sunset_lounge">Dusk Horizon</string>
+    <string name="style_warm_parchment">Warm Parchment</string>
+    <string name="style_mint_breeze">Mint Breeze</string>
+    <string name="style_sunset_day">Peach Horizon</string>
+
+    <!-- Hide apps -->
+    <string name="hide_apps_title">Hide apps</string>
+    <string name="hide_apps_hidden">Hidden</string>
+    <string name="hide_apps_shown">Shown</string>
+
+    <!-- Wallpaper -->
+    <string name="wallpaper_title">Wallpaper &amp; Ambient</string>
+    <string name="wallpaper_choose">Choose a picture</string>
+    <string name="wallpaper_clear">Remove wallpaper</string>
+    <string name="wallpaper_presets">Built-in presets</string>
+    <string name="wallpaper_preset_active">Active preset: %1$s</string>
+    <string name="wallpaper_preset_aurora">Aurora</string>
+    <string name="wallpaper_preset_midnight">Midnight</string>
+    <string name="wallpaper_preset_horizon">Horizon</string>
+    <string name="wallpaper_preset_grid">Geo Grid</string>
+    <string name="wallpaper_dim">Background dim: %1$d%%</string>
+    <string name="wallpaper_less_dim">Less dim (-20%)</string>
+    <string name="wallpaper_more_dim">More dim (+20%)</string>
+    <string name="wallpaper_blur">Wallpaper blur: %1$ddp</string>
+    <string name="wallpaper_blur_dp">%1$ddp</string>
+    <string name="wallpaper_off">Off</string>
+    <string name="wallpaper_ambient">Ambient idle clock</string>
+    <string name="wallpaper_ambient_mins">%1$d min</string>
+    <string name="wallpaper_none">Using the active theme\'s ambient backdrop</string>
+    <string name="wallpaper_chosen">Custom picture is active</string>
+
+    <!-- Search -->
+    <string name="search_title">Search apps</string>
+    <string name="search_hint">Type an app name…</string>
+    <string name="search_no_results">No apps match</string>
+    <string name="search_filter_all">All</string>
+    <string name="search_filter_tv">TV apps</string>
+    <string name="search_filter_other">Other</string>
+
+    <!-- Auto start -->
+    <string name="auto_start_title">Auto start</string>
+    <string name="auto_start_none">None</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Nyawit Launcher %1$s</string>
+    <string name="about_active_theme">Active theme: %1$s</string>
+    <string name="about_credits">A zero-permission TV launcher, crafted with Compose, MVI, and multi-style theming.</string>
+</resources>

@@ -1,0 +1,49 @@
+<resources>
+    <!-- Beranda -->
+    <string name="home_no_apps">Tidak ada aplikasi ditemukan</string>
+    <string name="home_all">Semua</string>
+    <string name="home_tv">TV</string>
+    <string name="home_games">Game</string>
+    <string name="home_media">Media</string>
+    <string name="home_other">Lainnya</string>
+    <string name="home_search">Cari</string>
+    <string name="home_settings">Setelan</string>
+    <string name="home_account_sign_in">Akun Google</string>
+    <string name="home_status_network">Setelan jaringan</string>
+    <string name="home_status_bluetooth">Setelan Bluetooth</string>
+    <string name="home_status_tv_input">Input TV</string>
+    <string name="home_status_system_settings">Setelan sistem</string>
+    <string name="home_move_title">Menggeser %1$s</string>
+    <string name="home_move_hint">◀ ▶ geser · OK simpan · Kembali batal</string>
+    <string name="home_hint_bar">◀ ▶ Jelajah · OK Buka · Tahan OK Opsi</string>
+    <string name="home_badge_tv">Aplikasi TV</string>
+    <string name="home_badge_game">Game</string>
+    <string name="home_badge_media">Media</string>
+    <string name="home_badge_app">Aplikasi</string>
+    <string name="home_badge_pinned">Disematkan</string>
+    <string name="home_badge_new">Baru</string>
+    <string name="home_version">v%1$s</string>
+    <string name="home_version_unknown">Sistem</string>
+    <string name="home_desc_fallback">%1$s · %2$s</string>
+    <string name="home_ambient_wake">Tekan tombol apa saja untuk bangun</string>
+
+    <!-- Menu tile -->
+    <string name="tile_menu_open">Buka</string>
+    <string name="tile_menu_pin">Sematkan di depan</string>
+    <string name="tile_menu_unpin">Lepas sematan</string>
+    <string name="tile_menu_move">Pindahkan posisi</string>
+    <string name="tile_menu_category">Ubah kategori</string>
+    <string name="tile_menu_rename">Ubah nama</string>
+    <string name="tile_menu_hide">Sembunyikan</string>
+    <string name="tile_menu_app_info">Info aplikasi</string>
+    <string name="tile_menu_uninstall">Copot pemasangan</string>
+
+    <!-- Pemilih kategori -->
+    <string name="category_picker_title">Kategori untuk %1$s</string>
+    <string name="category_auto">Otomatis (Sistem)</string>
+
+    <!-- Ubah nama -->
+    <string name="rename_title">Ubah nama %1$s</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+</resources>
