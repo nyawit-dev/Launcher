@@ -69,7 +69,8 @@ class UpdateInstallReceiver : BroadcastReceiver() {
     private companion object {
         const val TAG = "UpdateInstall"
 
-        // PackageInstaller.EXTRA_INTENT (not in this project's compile SDK stubs).
-        const val EXTRA_INTENT_KEY = "android.content.pm.extra.INTENT"
+        // The confirmation intent extra key as delivered by PackageInstallerService
+        // (verified from the result broadcast extras on the target box).
+        const val EXTRA_INTENT_KEY = "android.intent.extra.INTENT"
     }
 }
