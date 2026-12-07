@@ -67,6 +67,12 @@ import dev.nyawit.domain.appearance.colorRoles
 import dev.nyawit.domain.appearance.visualSpecOf
 import dev.nyawit.feature.settings.R
 
+/** One lazy-list row of the Appearance editor's left column. */
+private sealed interface AppearanceListItem {
+    data class Header(val category: ThemeStyleCategory, val styles: List<ThemeStyle>) : AppearanceListItem
+    data class RowCards(val styles: List<ThemeStyle>) : AppearanceListItem
+}
+
 /**
  * Two-column TV Appearance Studio:
  * - Left: Dark / Light ThemeStyle selector where each card renders using THAT style's own
@@ -94,6 +100,13 @@ fun AppearanceScreen(
     ) {
         val visibleCategories = remember(selectedCategory) {
             selectedCategory?.let(::listOf) ?: ThemeStyleCategory.entries
+        }
+        val categoryItems = remember(visibleCategories) {
+            visibleCategories.flatMap { category ->
+                val styles = ThemeStyle.entries.filter { it.category == category }
+                listOf<AppearanceListItem>(AppearanceListItem.Header(category, styles)) +
+                    styles.chunked(3).map { AppearanceListItem.RowCards(it) }
+            }
         }
 
         LazyColumn(
@@ -133,26 +146,31 @@ fun AppearanceScreen(
                 }
             }
 
-            items(visibleCategories, key = { it.name }) { category ->
-                val stylesInCategory = remember(category) {
-                    ThemeStyle.entries.filter { it.category == category }
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        text = "${stringResource(category.labelResource())} (${stylesInCategory.size})",
+            items(
+                categoryItems,
+                key = { item ->
+                    when (item) {
+                        is AppearanceListItem.Header -> "header-${item.category.name}"
+                        is AppearanceListItem.RowCards -> "row-${item.styles.first().name}"
+                    }
+                },
+            ) { item ->
+                when (item) {
+                    is AppearanceListItem.Header -> Text(
+                        text = "${stringResource(item.category.labelResource())} (${item.styles.size})",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    stylesInCategory.chunked(3).forEach { rowStyles ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                            rowStyles.forEach { style ->
-                                key(style) {
-                                    ThemeStyleCard(
-                                        style = style,
-                                        selected = appearance.theme.style == style,
-                                        onStyleSelected = onStyleSelected,
-                                    )
-                                }
+                    is AppearanceListItem.RowCards -> Row(
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        item.styles.forEach { style ->
+                            key(style) {
+                                ThemeStyleCard(
+                                    style = style,
+                                    selected = appearance.theme.style == style,
+                                    onStyleSelected = onStyleSelected,
+                                )
                             }
                         }
                     }

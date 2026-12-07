@@ -207,15 +207,20 @@ fun <T> TvList(
                 .focusable(),
         ) {
             val targetFirst = (firstIndex + slideDirection).coerceIn(0, maxFirst)
-            val yOffset = -slideDirection * slideOffset
             val first = minOf(firstIndex, targetFirst)
             val last = (maxOf(firstIndex, targetFirst) + shown - 1).coerceAtMost(items.lastIndex)
 
             for (index in first..last) {
-                val y = (index - firstIndex) * pitch + yOffset
                 Box(
                     modifier = Modifier
-                        .offset { IntOffset(x = 0, y = y.toInt()) }
+                        .offset {
+                            // Read slideOffset in layout: per-frame slide invalidates layout
+                            // of the rows only, not a full recomposition of the list.
+                            IntOffset(
+                                x = 0,
+                                y = ((index - firstIndex) * pitch - slideDirection * slideOffset).toInt(),
+                            )
+                        }
                         .fillMaxWidth()
                         .height(with(density) { shownRow.toDp() }),
                     contentAlignment = Alignment.Center,
