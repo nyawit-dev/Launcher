@@ -105,6 +105,12 @@ Contract (State, Intent, Effect) → Pure Reducer → ViewModel → Compose Scre
 - Business rules and port interfaces live in `:domain`, Android adapters live in `:platform`, and UI screens never access Android APIs directly.
 - Add new features as packages under `:feature:*`, define ports in `:domain`, implement adapters in `:platform`, and wire them in `AppGraph`.
 
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for full details.
+
+Bundled default background images under `core/ui/src/main/res/drawable-nodpi/` are sourced from CC0 / Public Domain assets (Wikimedia Commons, NASA/ESA, and pre-2017 CC0 Unsplash uploads).
+
 ## 🤝 Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
