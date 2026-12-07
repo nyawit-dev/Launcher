@@ -18,7 +18,7 @@ Dependencies strictly point downward: `:domain` has zero Android dependencies, a
 
 ## Install on Android TV
 
-Download the latest release APK from [GitHub Releases](https://github.com/nyawit-dev/Launcher/releases).
+Download the latest release APK from [GitHub Releases](https://github.com/nyawit-dev/launcher-tv/releases).
 
 1. On your Android TV, open **Settings → Device Preferences → About** and enable Developer Options (press **OK** 7 times on **Build**), then enable **USB debugging** or **Network debugging**.
 2. Connect to your TV from your computer:
