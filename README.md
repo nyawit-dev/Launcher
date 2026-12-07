@@ -187,3 +187,19 @@ Contract (State, Intent, Effect) → Reducer (fungsi murni) → ViewModel → Sc
   layar yang menyentuh API Android secara langsung.
 - Tambah fitur baru sebagai package di `:feature:*`, port-nya di `:domain`, adapter-nya
   di `:platform`, dan daftarkan di `AppGraph`.
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
+
+- Code style and PR process
+- Platform-specific testing
+- How to add new transport support
+
+## ☕ Donasi
+
+Jika library ini membantu proyek Anda, dukung pengembangan dengan mentraktir kopi:
+
+**Trakteer Saya**
+
+👉 https://trakteer.id/ringga_dev/gift
