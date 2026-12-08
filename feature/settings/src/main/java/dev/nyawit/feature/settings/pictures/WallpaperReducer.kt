@@ -14,6 +14,23 @@ fun reduceWallpaper(
 
     WallpaperIntent.PictureCleared -> Transition(state.copy(uri = null))
 
+    is WallpaperIntent.SlideshowPhotosAdded -> {
+        val merged = (state.slideshowUris + intent.uris.filter { it.isNotBlank() }).distinct()
+        Transition(state.copy(slideshowUris = merged))
+    }
+
+    is WallpaperIntent.SlideshowPhotoRemoved -> Transition(
+        state.copy(slideshowUris = state.slideshowUris.filterNot { it == intent.uri }),
+    )
+
+    is WallpaperIntent.SlideshowIntervalSelected -> Transition(
+        state.copy(slideshowIntervalMinutes = intent.minutes.coerceAtLeast(0)),
+    )
+
+    WallpaperIntent.SlideshowCleared -> Transition(
+        state.copy(slideshowUris = emptyList(), slideshowIntervalMinutes = 0),
+    )
+
     WallpaperIntent.DimUp -> Transition(
         state.copy(
             appearance = state.appearance.copy(

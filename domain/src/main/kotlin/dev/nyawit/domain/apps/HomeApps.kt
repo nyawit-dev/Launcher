@@ -13,6 +13,8 @@ fun homeApps(
     customizations: Map<String, AppCustomization>,
     category: Category,
     sortOrder: AppSortOrder = AppSortOrder.CUSTOM,
+    kidMode: Boolean = false,
+    lockedAppKeys: Set<String> = emptySet(),
 ): List<HomeApp> {
     val byKey = installed.associateBy { it.key }
     val arranged = order.mapNotNull { byKey[it] }
@@ -22,8 +24,9 @@ fun homeApps(
 
     val filtered = baseOrdered
         .filter { customizations[it.key]?.hidden != true }
+        .filter { !kidMode || it.key !in lockedAppKeys }
         .filter { app ->
-            val override = customizations[app.key]?.categoryOverride
+            val override = customizations[app.key]?.categoryOverride ?: app.shortcut?.category
             when (category) {
                 Category.ALL -> true
                 Category.TV -> if (override != null) override == Category.TV else app.tvApp

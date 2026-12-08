@@ -7,6 +7,13 @@ import dev.nyawit.domain.apps.Category
 import dev.nyawit.domain.apps.HomeApp
 import dev.nyawit.domain.apps.InstalledApp
 import dev.nyawit.domain.clock.ClockReading
+import dev.nyawit.domain.media.NowPlayingInfo
+import dev.nyawit.domain.pictures.WallpaperConfig
+import dev.nyawit.domain.security.ParentalControlConfig
+import dev.nyawit.domain.shortcuts.ShortcutKind
+import dev.nyawit.domain.shortcuts.ShortcutTile
+import dev.nyawit.domain.weather.WeatherInfo
+import dev.nyawit.domain.weather.WeatherSettingsConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -183,5 +190,240 @@ class HomeReducerTest {
 
         val uninstalled = reduceHome(state, HomeIntent.MenuAction(TileAction.UNINSTALL))
         assertEquals(HomeEffect.UninstallApp(alpha.packageName), uninstalled.effect)
+    }
+
+    @Test
+    fun `buildHomeSections groups pinned and category rows when ALL is selected`() {
+        val gamma = InstalledApp(
+            packageName = "com.gamma",
+            activityName = "GammaActivity",
+            label = "Gamma",
+            tvApp = false,
+            appCategory = AppCategory.OTHER,
+        )
+        val apps = listOf(
+            HomeApp(alpha, alpha.label, pinned = true),
+            HomeApp(beta, beta.label, pinned = false),
+            HomeApp(gamma, gamma.label, pinned = false),
+        )
+
+        val sections = buildHomeSections(apps, Category.ALL)
+
+        assertEquals(
+            listOf(
+                HomeRowKey.Pinned,
+                HomeRowKey.CategoryRow(Category.TV),
+                HomeRowKey.CategoryRow(Category.GAMES),
+                HomeRowKey.CategoryRow(Category.MEDIA),
+                HomeRowKey.CategoryRow(Category.OTHER),
+            ),
+            sections.map { it.key },
+        )
+        assertEquals(listOf(alpha.key), sections.first().apps.map { it.key })
+    }
+
+    @Test
+    fun `buildHomeSections returns single row when filtered by a specific category`() {
+        val apps = listOf(HomeApp(beta, beta.label, pinned = true))
+
+        val sections = buildHomeSections(apps, Category.MEDIA)
+
+        assertEquals(1, sections.size)
+        assertEquals(HomeRowKey.CategoryRow(Category.MEDIA), sections.single().key)
+        assertEquals(listOf(beta.key), sections.single().apps.map { it.key })
+    }
+
+    @Test
+    fun `formatStorageSize formats megabytes, whole gigabytes, and tenths`() {
+        assertEquals("512 MB", formatStorageSize(512L * 1024L * 1024L))
+        assertEquals("12 GB", formatStorageSize(12L * 1024L * 1024L * 1024L))
+        assertEquals("1.8 GB", formatStorageSize((1.8 * 1024 * 1024 * 1024).toLong()))
+    }
+
+    @Test
+    fun `shortcuts are projected as virtual apps, filtered by category, and removed without system uninstall`() {
+        val webTile = ShortcutTile(
+            id = "yt-web",
+            label = "YouTube Web",
+            kind = ShortcutKind.URL,
+            target = "https://youtube.com",
+            category = Category.MEDIA,
+        )
+        val hdmiTile = ShortcutTile(
+            id = "hdmi1",
+            label = "HDMI 1",
+            kind = ShortcutKind.TV_INPUT,
+            target = "content://tv/hdmi1",
+            category = Category.TV,
+        )
+
+        val withShortcuts = reduceHome(
+            started(alpha),
+            HomeIntent.ShortcutsChanged(listOf(webTile, hdmiTile)),
+        ).state
+
+        assertEquals(listOf(alpha.key, "shortcut/yt-web", "shortcut/hdmi1"), withShortcuts.apps.map { it.key })
+        val projectedWeb = withShortcuts.apps.first { it.key == "shortcut/yt-web" }.app
+        assertEquals("shortcut://yt-web", projectedWeb.packageName)
+        assertEquals("URL", projectedWeb.activityName)
+        assertEquals("https://youtube.com", projectedWeb.description)
+        assertEquals(AppCategory.MEDIA, projectedWeb.appCategory)
+        assertEquals(webTile, projectedWeb.shortcut)
+
+        val tvOnly = reduceHome(withShortcuts, HomeIntent.CategorySelected(Category.TV)).state
+        assertEquals(listOf(alpha.key, "shortcut/hdmi1"), tvOnly.apps.map { it.key })
+
+        val menuOpen = reduceHome(withShortcuts, HomeIntent.AppLongClicked("shortcut/yt-web")).state
+        val appInfoResult = reduceHome(menuOpen, HomeIntent.MenuAction(TileAction.APP_INFO))
+        assertNull(appInfoResult.effect)
+
+        val menuAgain = reduceHome(withShortcuts, HomeIntent.AppLongClicked("shortcut/yt-web")).state
+        val removeResult = reduceHome(menuAgain, HomeIntent.MenuAction(TileAction.UNINSTALL))
+        assertNull(removeResult.effect)
+        assertEquals(listOf(alpha.key, "shortcut/hdmi1"), removeResult.state.apps.map { it.key })
+    }
+
+    @Test
+    fun `kid mode filters locked apps and toggling kid mode off requires pin when pin is set`() {
+        val security = ParentalControlConfig(
+            pinHash = "hash123",
+            kidMode = true,
+            lockedAppKeys = setOf(alpha.key),
+        )
+        val initial = reduceHome(started(alpha, beta), HomeIntent.SecurityChanged(security)).state
+
+        assertEquals(listOf(beta.key), initial.apps.map { it.key })
+
+        val promptTransition = reduceHome(initial, HomeIntent.ToggleKidModeClicked)
+        assertEquals(PinPrompt.ToggleKidMode, promptTransition.state.pinPrompt)
+        assertNull(promptTransition.effect)
+
+        val verified = reduceHome(promptTransition.state, HomeIntent.PinVerified)
+        assertNull(verified.state.pinPrompt)
+        assertFalse(verified.state.security.kidMode)
+        assertEquals(HomeEffect.ToggleKidMode(false), verified.effect)
+        assertEquals(listOf(alpha.key, beta.key), verified.state.apps.map { it.key })
+    }
+
+    @Test
+    fun `pin gates locked apps and locked settings until pin is verified`() {
+        val security = ParentalControlConfig(
+            pinHash = "hash123",
+            kidMode = false,
+            lockSettings = true,
+            lockedAppKeys = setOf(alpha.key),
+        )
+        val state = reduceHome(started(alpha, beta), HomeIntent.SecurityChanged(security)).state
+
+        val settingsBlocked = reduceHome(state, HomeIntent.SettingsClicked)
+        assertEquals(PinPrompt.OpenSettings, settingsBlocked.state.pinPrompt)
+        assertNull(settingsBlocked.effect)
+
+        val settingsVerified = reduceHome(settingsBlocked.state, HomeIntent.PinVerified)
+        assertNull(settingsVerified.state.pinPrompt)
+        assertEquals(HomeEffect.OpenSettings, settingsVerified.effect)
+
+        val appBlocked = reduceHome(state, HomeIntent.AppClicked(alpha.key))
+        assertEquals(PinPrompt.OpenApp(alpha), appBlocked.state.pinPrompt)
+        assertNull(appBlocked.effect)
+
+        val dismissed = reduceHome(appBlocked.state, HomeIntent.PinDismissed)
+        assertNull(dismissed.state.pinPrompt)
+        assertNull(dismissed.effect)
+
+        val menuState = reduceHome(state, HomeIntent.AppLongClicked(alpha.key)).state
+        val menuOpenBlocked = reduceHome(menuState, HomeIntent.MenuAction(TileAction.OPEN))
+        assertEquals(PinPrompt.OpenApp(alpha), menuOpenBlocked.state.pinPrompt)
+        assertNull(menuOpenBlocked.effect)
+
+        val appVerified = reduceHome(menuOpenBlocked.state, HomeIntent.PinVerified)
+        assertNull(appVerified.state.pinPrompt)
+        assertEquals(HomeEffect.OpenApp(alpha), appVerified.effect)
+
+        val unlockedClick = reduceHome(state, HomeIntent.AppClicked(beta.key))
+        assertNull(unlockedClick.state.pinPrompt)
+        assertEquals(HomeEffect.OpenApp(beta), unlockedClick.effect)
+    }
+
+    @Test
+    fun `custom artwork, app lock toggle, and wallpaper config intents update state`() {
+        val base = started(alpha)
+        val withIcon = reduceHome(
+            base,
+            HomeIntent.SetCustomArtwork(alpha.key, "/data/icon.png", isBanner = false),
+        ).state
+        assertEquals("/data/icon.png", withIcon.customizations[alpha.key]?.customIconPath)
+
+        val cleared = reduceHome(withIcon, HomeIntent.ClearCustomArtwork(alpha.key)).state
+        assertNull(cleared.customizations[alpha.key]?.customIconPath)
+        assertNull(cleared.customizations[alpha.key]?.customBannerPath)
+
+        val locked = reduceHome(cleared, HomeIntent.ToggleLockApp(alpha.key)).state
+        assertTrue(alpha.key in locked.security.lockedAppKeys)
+
+        val config = WallpaperConfig(
+            uri = "preset://aurora",
+            slideshowUris = listOf("content://wall/1", "content://wall/2"),
+            slideshowIntervalMinutes = 5,
+        )
+        val wallState = reduceHome(locked, HomeIntent.WallpaperConfigChanged(config)).state
+        assertEquals(config, wallState.wallpaperConfig)
+        assertEquals("content://wall/1", wallState.activeWallpaperUri)
+    }
+
+    @Test
+    fun `weather config and weather updates are stored in state`() {
+        val config = WeatherSettingsConfig(
+            enabled = true,
+            cityName = "Jakarta",
+            latitude = -6.2,
+            longitude = 106.8,
+        )
+        val weather = WeatherInfo(
+            temperatureC = 28.4,
+            weatherCode = 2,
+            locationName = "Jakarta",
+            updatedAtMillis = 123456L,
+        )
+
+        val configured = reduceHome(HomeState(), HomeIntent.WeatherConfigChanged(config))
+        assertEquals(config, configured.state.weatherConfig)
+        assertNull(configured.effect)
+
+        val updated = reduceHome(configured.state, HomeIntent.WeatherChanged(weather))
+        assertEquals(weather, updated.state.weather)
+        assertNull(updated.effect)
+
+        val cleared = reduceHome(updated.state, HomeIntent.WeatherChanged(null))
+        assertNull(cleared.state.weather)
+    }
+
+    @Test
+    fun `now playing updates are stored in state and media clicks leave state unchanged`() {
+        val playing = NowPlayingInfo(
+            title = "Midnight City",
+            artist = "M83",
+            packageName = "com.spotify.tv.android",
+            isPlaying = true,
+        )
+
+        val updated = reduceHome(HomeState(), HomeIntent.NowPlayingChanged(playing))
+        assertEquals(playing, updated.state.nowPlaying)
+        assertNull(updated.effect)
+
+        val afterPlayPause = reduceHome(updated.state, HomeIntent.MediaPlayPauseClicked)
+        assertEquals(updated.state, afterPlayPause.state)
+        assertNull(afterPlayPause.effect)
+
+        val afterNext = reduceHome(updated.state, HomeIntent.MediaNextClicked)
+        assertEquals(updated.state, afterNext.state)
+        assertNull(afterNext.effect)
+
+        val afterPrev = reduceHome(updated.state, HomeIntent.MediaPreviousClicked)
+        assertEquals(updated.state, afterPrev.state)
+        assertNull(afterPrev.effect)
+
+        val cleared = reduceHome(updated.state, HomeIntent.NowPlayingChanged(null))
+        assertNull(cleared.state.nowPlaying)
     }
 }

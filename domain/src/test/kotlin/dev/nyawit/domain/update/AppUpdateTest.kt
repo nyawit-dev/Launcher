@@ -62,4 +62,32 @@ class AppUpdateTest {
 
         assertEquals("", parseLatestRelease(json)?.downloadUrl)
     }
+
+    @Test
+    fun `parses sha256sums asset url and extracts matching asset digest`() {
+        val json = """
+            {
+              "tag_name": "v1.0.3",
+              "name": "v1.0.3",
+              "body": "",
+              "assets": [
+                {
+                  "name": "nyawit-launcher-v1.0.3-release.apk",
+                  "browser_download_url": "https://example.com/nyawit-launcher-v1.0.3-release.apk"
+                },
+                {
+                  "name": "SHA256SUMS.txt",
+                  "browser_download_url": "https://example.com/SHA256SUMS.txt"
+                }
+              ]
+            }
+        """.trimIndent()
+        val release = parseLatestRelease(json)
+        assertEquals("https://example.com/SHA256SUMS.txt", release?.sha256Url)
+
+        val digest = "a".repeat(64)
+        val sums = "$digest  nyawit-launcher-v1.0.3-release.apk\n${"b".repeat(64)}  other.apk"
+        assertEquals(digest, parseSha256ForAsset(sums, "nyawit-launcher-v1.0.3-release.apk"))
+        assertNull(parseSha256ForAsset(sums, "missing.apk"))
+    }
 }

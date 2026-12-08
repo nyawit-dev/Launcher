@@ -24,11 +24,24 @@ class WallpaperViewModel(
             WallpaperIntent.Stopped -> stopWatching()
             is WallpaperIntent.PictureChosen -> {
                 wallpaper.keep(intent.uri)
-                setState { state -> state.copy(uri = intent.uri) }
+                setState { state -> reduceWallpaper(state, intent).state }
             }
             WallpaperIntent.PictureCleared -> {
                 wallpaper.clear()
-                setState { state -> state.copy(uri = null) }
+                setState { state -> reduceWallpaper(state, intent).state }
+            }
+            is WallpaperIntent.SlideshowPhotosAdded,
+            is WallpaperIntent.SlideshowPhotoRemoved,
+            is WallpaperIntent.SlideshowIntervalSelected,
+            -> {
+                val after = reduceWallpaper(currentState, intent).state
+                setState { after }
+                wallpaper.setSlideshow(after.slideshowUris, after.slideshowIntervalMinutes)
+            }
+            WallpaperIntent.SlideshowCleared -> {
+                val after = reduceWallpaper(currentState, intent).state
+                setState { after }
+                wallpaper.clearSlideshow()
             }
             WallpaperIntent.DimUp,
             WallpaperIntent.DimDown,
@@ -46,7 +59,15 @@ class WallpaperViewModel(
         if (watching != null) return
         watching = viewModelScope.launch {
             launch {
-                wallpaper.observe().collect { uri -> setState { state -> state.copy(uri = uri) } }
+                wallpaper.observeConfig().collect { config ->
+                    setState { state ->
+                        state.copy(
+                            uri = config.uri,
+                            slideshowUris = config.slideshowUris,
+                            slideshowIntervalMinutes = config.slideshowIntervalMinutes,
+                        )
+                    }
+                }
             }
             launch {
                 appearanceSettings.observe().collect { appearance ->

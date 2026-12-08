@@ -63,4 +63,8 @@ fun reduceAppearance(
     is AppearanceIntent.SortOrderSelected -> Transition(
         state.copy(appearance = state.appearance.copy(sortOrder = intent.sortOrder)),
     )
+
+    is AppearanceIntent.IconPackSelected -> Transition(
+        state.copy(appearance = state.appearance.copy(iconPackPackage = intent.packageName)),
+    )
 }

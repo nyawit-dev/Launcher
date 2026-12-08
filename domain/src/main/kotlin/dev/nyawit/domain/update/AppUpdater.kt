@@ -9,6 +9,7 @@ data class AppUpdateInfo(
     val releaseName: String,
     val notes: String,
     val publishedAt: String,
+    val sha256Url: String = "",
 )
 
 /** What opening the system installer for a downloaded APK resulted in. */

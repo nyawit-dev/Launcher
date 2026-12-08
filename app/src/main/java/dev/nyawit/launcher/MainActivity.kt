@@ -18,6 +18,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.nyawit.core.ui.designsystem.NyawitTheme
 import dev.nyawit.domain.appearance.Appearance
 import dev.nyawit.domain.apps.InstalledApp
+import dev.nyawit.domain.shortcuts.ShortcutKind
+import dev.nyawit.domain.shortcuts.ShortcutTile
 
 /**
  * The device's home screen, and the one activity of the launcher: it hosts Compose, keeps the
@@ -76,10 +78,57 @@ class MainActivity : ComponentActivity() {
         runCatching {
             graph.appCustomizations.recordLaunch(app.key, graph.clock.read().epochMillis)
         }
+        val shortcut = app.shortcut
+        if (shortcut != null) {
+            openShortcut(shortcut)
+            return
+        }
         val intent = Intent()
             .setClassName(app.packageName, app.activityName)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { startActivity(intent) }
+    }
+
+    private fun openShortcut(shortcut: ShortcutTile) {
+        val target = shortcut.target.trim()
+        when (shortcut.kind) {
+            ShortcutKind.URL -> {
+                val url = if ("://" in target) target else "https://$target"
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                runCatching { startActivity(intent) }
+            }
+
+            ShortcutKind.DEEP_LINK -> {
+                val intent = runCatching {
+                    Intent.parseUri(target, Intent.URI_INTENT_SCHEME)
+                }.getOrElse {
+                    Intent(Intent.ACTION_VIEW, Uri.parse(target))
+                }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                runCatching { startActivity(intent) }
+            }
+
+            ShortcutKind.TV_INPUT -> {
+                val candidates = buildList {
+                    if (target.isNotBlank()) {
+                        runCatching {
+                            TvContract.buildChannelUriForPassthroughInput(target)
+                        }.getOrNull()?.let { uri ->
+                            add(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        add(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(target))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+                    add(
+                        Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+                launchFirstAvailable(*candidates.toTypedArray())
+            }
+        }
     }
 
     private fun openAppInfo(packageName: String) {

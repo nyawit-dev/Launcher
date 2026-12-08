@@ -216,28 +216,46 @@ fun SettingsScreen(
 private val SettingsEntry.title: Int
     get() = when (this) {
         SettingsEntry.APPEARANCE -> R.string.settings_appearance
+        SettingsEntry.DEFAULT_LAUNCHER -> R.string.settings_default_launcher
         SettingsEntry.HIDE_APPS -> R.string.settings_hide_apps
         SettingsEntry.WALLPAPER -> R.string.settings_wallpaper
+        SettingsEntry.SHORTCUTS -> R.string.settings_shortcuts
+        SettingsEntry.PARENTAL -> R.string.settings_parental
+        SettingsEntry.WIDGETS -> R.string.settings_widgets
+        SettingsEntry.COMPANION -> R.string.settings_companion
         SettingsEntry.SEARCH -> R.string.settings_search
         SettingsEntry.AUTO_START -> R.string.settings_auto_start
+        SettingsEntry.BACKUP -> R.string.settings_backup
         SettingsEntry.ABOUT -> R.string.settings_about
     }
 
 private val SettingsEntry.summary: Int
     get() = when (this) {
         SettingsEntry.APPEARANCE -> R.string.settings_appearance_summary
+        SettingsEntry.DEFAULT_LAUNCHER -> R.string.settings_default_launcher_summary
         SettingsEntry.HIDE_APPS -> R.string.settings_hide_apps_summary
         SettingsEntry.WALLPAPER -> R.string.settings_wallpaper_summary
+        SettingsEntry.SHORTCUTS -> R.string.settings_shortcuts_summary
+        SettingsEntry.PARENTAL -> R.string.settings_parental_summary
+        SettingsEntry.WIDGETS -> R.string.settings_widgets_summary
+        SettingsEntry.COMPANION -> R.string.settings_companion_summary
         SettingsEntry.SEARCH -> R.string.settings_search_summary
         SettingsEntry.AUTO_START -> R.string.settings_auto_start_summary
+        SettingsEntry.BACKUP -> R.string.settings_backup_summary
         SettingsEntry.ABOUT -> R.string.settings_about_summary
     }
 
 private fun SettingsEntry.icon() = when (this) {
     SettingsEntry.APPEARANCE -> AppIcons.Palette
+    SettingsEntry.DEFAULT_LAUNCHER -> AppIcons.Home
     SettingsEntry.HIDE_APPS -> AppIcons.EyeOff
     SettingsEntry.WALLPAPER -> AppIcons.Wallpaper
+    SettingsEntry.SHORTCUTS -> AppIcons.Link
+    SettingsEntry.PARENTAL -> AppIcons.Lock
+    SettingsEntry.WIDGETS -> AppIcons.Cloud
+    SettingsEntry.COMPANION -> AppIcons.Globe
     SettingsEntry.SEARCH -> AppIcons.Search
     SettingsEntry.AUTO_START -> AppIcons.Power
+    SettingsEntry.BACKUP -> AppIcons.Backup
     SettingsEntry.ABOUT -> AppIcons.Info
 }

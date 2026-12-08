@@ -10,9 +10,13 @@ import dev.nyawit.domain.appearance.ClockStyle
 import dev.nyawit.domain.appearance.HomeLayout
 import dev.nyawit.domain.appearance.ThemeStyle
 import dev.nyawit.domain.appearance.TileStyle
+import dev.nyawit.domain.apps.IconPackInfo
 
 @Immutable
-data class AppearanceState(val appearance: Appearance = Appearance.Default) : UiState
+data class AppearanceState(
+    val appearance: Appearance = Appearance.Default,
+    val iconPacks: List<IconPackInfo> = emptyList(),
+) : UiState
 
 sealed interface AppearanceIntent : UiIntent {
     data object Started : AppearanceIntent
@@ -25,6 +29,7 @@ sealed interface AppearanceIntent : UiIntent {
     data class ClockStyleSelected(val clockStyle: ClockStyle) : AppearanceIntent
     data class HomeLayoutSelected(val layout: HomeLayout) : AppearanceIntent
     data class SortOrderSelected(val sortOrder: AppSortOrder) : AppearanceIntent
+    data class IconPackSelected(val packageName: String?) : AppearanceIntent
 }
 
 sealed interface AppearanceEffect : UiEffect

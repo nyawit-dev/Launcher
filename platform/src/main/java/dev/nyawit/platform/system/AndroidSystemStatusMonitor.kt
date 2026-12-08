@@ -1,5 +1,6 @@
 package dev.nyawit.platform.system
 
+import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -9,6 +10,8 @@ import android.media.tv.TvInputManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.Environment
+import android.os.StatFs
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import dev.nyawit.domain.system.NetworkType
@@ -88,11 +91,29 @@ class AndroidSystemStatusMonitor(context: Context) : SystemStatusMonitor {
         val hasTvInputs = runCatching {
             appContext.getSystemService(TvInputManager::class.java)?.tvInputList?.isNotEmpty() == true
         }.getOrDefault(false)
+        val (storageFreeBytes, storageTotalBytes) = runCatching {
+            val stat = StatFs(Environment.getDataDirectory().path)
+            stat.availableBytes to stat.totalBytes
+        }.getOrDefault(0L to 0L)
+        val (ramAvailableBytes, ramTotalBytes) = runCatching {
+            val activityManager = appContext.getSystemService(ActivityManager::class.java)
+            if (activityManager != null) {
+                val memoryInfo = ActivityManager.MemoryInfo()
+                activityManager.getMemoryInfo(memoryInfo)
+                memoryInfo.availMem to memoryInfo.totalMem
+            } else {
+                0L to 0L
+            }
+        }.getOrDefault(0L to 0L)
 
         return SystemStatus(
             networkType = networkType,
             bluetoothEnabled = bluetoothEnabled,
             hasTvInputs = hasTvInputs,
+            storageFreeBytes = storageFreeBytes,
+            storageTotalBytes = storageTotalBytes,
+            ramAvailableBytes = ramAvailableBytes,
+            ramTotalBytes = ramTotalBytes,
         )
     }
 

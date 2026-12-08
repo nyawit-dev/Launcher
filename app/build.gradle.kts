@@ -50,9 +50,20 @@ android {
     buildTypes {
         release {
             val releaseConfig = signingConfigs.getByName("release")
-            signingConfig = if (releaseConfig.storeFile != null) {
+            val releaseStoreFile = releaseConfig.storeFile
+            val hasReleaseKeystore = releaseStoreFile != null && releaseStoreFile.exists()
+            signingConfig = if (hasReleaseKeystore) {
                 releaseConfig
             } else {
+                if (System.getenv("RELEASE_REQUIRE_KEYSTORE") == "true") {
+                    throw org.gradle.api.GradleException(
+                        "Release keystore is required (RELEASE_REQUIRE_KEYSTORE=true) but missing or incomplete. " +
+                            "Provide RELEASE_KEYSTORE_PATH, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, and RELEASE_KEY_PASSWORD.",
+                    )
+                }
+                logger.warn(
+                    "Release signing keystore is not configured or missing; falling back to debug signing config.",
+                )
                 signingConfigs.getByName("debug")
             }
             optimization {

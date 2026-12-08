@@ -7,6 +7,7 @@ data class LatestRelease(
     val releaseName: String,
     val notes: String,
     val publishedAt: String,
+    val sha256Url: String = "",
 )
 
 /**
@@ -35,13 +36,36 @@ fun parseLatestRelease(json: String): LatestRelease? {
     val tag = jsonStringField(json, "tag_name") ?: return null
     val apkUrl = Regex("\"browser_download_url\"\\s*:\\s*\"([^\"]+\\.apk)\"")
         .find(json)?.groupValues?.get(1).orEmpty()
+    val sha256Url = Regex("\"browser_download_url\"\\s*:\\s*\"([^\"]*SHA256SUMS\\.txt)\"")
+        .find(json)?.groupValues?.get(1).orEmpty()
     return LatestRelease(
         versionName = tag.trim().trimStart('v', 'V'),
         downloadUrl = apkUrl,
         releaseName = jsonStringField(json, "name").orEmpty(),
         notes = jsonStringField(json, "body").orEmpty().trim().take(600),
         publishedAt = jsonStringField(json, "published_at").orEmpty(),
+        sha256Url = sha256Url,
     )
+}
+
+/**
+ * Extracts the lowercase 64-char SHA-256 hex digest for [assetFileName] from a standard
+ * `sha256sum` output (`<hex>  <filename>` or `<hex> *<filename>`). Returns null if absent.
+ */
+fun parseSha256ForAsset(sumsText: String, assetFileName: String): String? {
+    val targetName = assetFileName.substringAfterLast('/')
+    for (rawLine in sumsText.lineSequence()) {
+        val line = rawLine.trim()
+        if (line.isEmpty()) continue
+        val parts = line.split(Regex("\\s+"), limit = 2)
+        if (parts.size != 2) continue
+        val digest = parts[0].lowercase()
+        val filePart = parts[1].trimStart('*').substringAfterLast('/')
+        if (digest.length == 64 && digest.all { it in '0'..'9' || it in 'a'..'f' } && filePart == targetName) {
+            return digest
+        }
+    }
+    return null
 }
 
 private fun jsonStringField(json: String, field: String): String? {

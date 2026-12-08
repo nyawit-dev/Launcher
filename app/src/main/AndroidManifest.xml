@@ -10,8 +10,9 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
-    <!-- Auto start: open the chosen app once after boot. -->
+    <!-- Auto start: open the chosen app once after boot (overlay helps bypass Android 10+ BAL). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
@@ -34,6 +35,7 @@
     <application
         android:name=".LauncherApplication"
         android:allowBackup="true"
+        android:banner="@drawable/tv_banner"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"

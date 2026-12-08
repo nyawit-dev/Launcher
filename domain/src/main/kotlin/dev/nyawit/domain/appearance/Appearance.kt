@@ -20,6 +20,7 @@ enum class ClockStyle {
 
 /** How apps are arranged on the home screen. */
 enum class HomeLayout {
+    CAROUSEL,
     GRID,
     SPOTLIGHT_GRID,
 }
@@ -65,10 +66,11 @@ data class Appearance(
     val wallpaperBlurDp: Int = 0,
     val tileStyle: TileStyle = TileStyle.AUTO,
     val clockStyle: ClockStyle = ClockStyle.COMPACT,
-    val homeLayout: HomeLayout = HomeLayout.GRID,
+    val homeLayout: HomeLayout = HomeLayout.CAROUSEL,
     val sortOrder: AppSortOrder = AppSortOrder.CUSTOM,
     val ambientAfterMinutes: Int = 0,
     val autoTheme: AutoThemeSchedule = AutoThemeSchedule(),
+    val iconPackPackage: String? = null,
 ) {
     /** Returns the active [ThemeAppearance] for the current [hourOfDay] (or for local device clock). */
     fun effectiveTheme(hourOfDay: Int = currentLocalHour()): ThemeAppearance =

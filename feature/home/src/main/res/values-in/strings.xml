@@ -13,6 +13,14 @@
     <string name="home_status_bluetooth">Setelan Bluetooth</string>
     <string name="home_status_tv_input">Input TV</string>
     <string name="home_status_system_settings">Setelan sistem</string>
+    <string name="home_status_storage_free">%1$s tersedia</string>
+    <string name="home_status_storage_ram">%1$s · %2$s RAM</string>
+    <string name="home_status_storage_desc">Penyimpanan dan memori</string>
+    <string name="home_section_pinned">Disematkan</string>
+    <string name="home_section_tv">Aplikasi TV</string>
+    <string name="home_section_games">Game</string>
+    <string name="home_section_media">Media</string>
+    <string name="home_section_other">Lainnya</string>
     <string name="home_move_title">Menggeser %1$s</string>
     <string name="home_move_hint">◀ ▶ geser · OK simpan · Kembali batal</string>
     <string name="home_hint_bar">◀ ▶ Jelajah · OK Buka · Tahan OK Opsi</string>
@@ -22,10 +30,21 @@
     <string name="home_badge_app">Aplikasi</string>
     <string name="home_badge_pinned">Disematkan</string>
     <string name="home_badge_new">Baru</string>
+    <string name="home_badge_shortcut">Pintasan</string>
+    <string name="home_badge_locked">Terkunci</string>
+    <string name="home_kid_mode_on">Mode Anak</string>
+    <string name="home_kid_mode_off">Mode Anak: Nonaktif</string>
     <string name="home_version">v%1$s</string>
     <string name="home_version_unknown">Sistem</string>
     <string name="home_desc_fallback">%1$s · %2$s</string>
     <string name="home_ambient_wake">Tekan tombol apa saja untuk bangun</string>
+    <string name="home_weather_temp">%1$d°C</string>
+    <string name="home_weather_desc">Cuaca</string>
+    <string name="home_media_icon_desc">Sedang diputar</string>
+    <string name="home_media_play">Putar</string>
+    <string name="home_media_pause">Jeda</string>
+    <string name="home_media_next">Lagu berikutnya</string>
+    <string name="home_media_previous">Lagu sebelumnya</string>
 
     <!-- Menu tile -->
     <string name="tile_menu_open">Buka</string>
@@ -34,9 +53,15 @@
     <string name="tile_menu_move">Pindahkan posisi</string>
     <string name="tile_menu_category">Ubah kategori</string>
     <string name="tile_menu_rename">Ubah nama</string>
+    <string name="tile_menu_set_custom_icon">Atur ikon kustom</string>
+    <string name="tile_menu_set_custom_banner">Atur spanduk kustom</string>
+    <string name="tile_menu_clear_custom_artwork">Reset gambar kustom</string>
+    <string name="tile_menu_lock">Kunci</string>
+    <string name="tile_menu_unlock">Buka kunci</string>
     <string name="tile_menu_hide">Sembunyikan</string>
     <string name="tile_menu_app_info">Info aplikasi</string>
     <string name="tile_menu_uninstall">Copot pemasangan</string>
+    <string name="tile_menu_remove_shortcut">Hapus pintasan</string>
 
     <!-- Pemilih kategori -->
     <string name="category_picker_title">Kategori untuk %1$s</string>
@@ -46,4 +71,13 @@
     <string name="rename_title">Ubah nama %1$s</string>
     <string name="action_save">Simpan</string>
     <string name="action_cancel">Batal</string>
+
+    <!-- Dialog PIN -->
+    <string name="pin_prompt_open_app">Masukkan PIN untuk %1$s</string>
+    <string name="pin_prompt_settings">Masukkan PIN untuk Setelan</string>
+    <string name="pin_prompt_kid_mode">Masukkan PIN untuk keluar Mode Anak</string>
+    <string name="pin_wrong">PIN salah. Coba lagi.</string>
+    <string name="pin_backspace">⌫</string>
+    <string name="pin_confirm">Konfirmasi</string>
+    <string name="home_no_file_picker">Pemilih file tidak tersedia di TV ini.</string>
 </resources>

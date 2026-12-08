@@ -4,14 +4,26 @@
     <string name="settings_subtitle">Atur tampilan TV</string>
     <string name="settings_appearance">Tampilan</string>
     <string name="settings_appearance_summary">20 gaya gelap &amp; terang</string>
+    <string name="settings_default_launcher">Peluncur bawaan</string>
+    <string name="settings_default_launcher_summary">Tombol Home &amp; tanpa ADB</string>
     <string name="settings_hide_apps">Sembunyikan</string>
     <string name="settings_hide_apps_summary">Pilih aplikasi beranda</string>
     <string name="settings_wallpaper">Wallpaper</string>
     <string name="settings_wallpaper_summary">Gambar, blur &amp; redup</string>
+    <string name="settings_shortcuts">Pintasan</string>
+    <string name="settings_shortcuts_summary">Web, deep link &amp; input TV</string>
+    <string name="settings_parental">Kontrol orang tua</string>
+    <string name="settings_parental_summary">PIN, Mode Anak &amp; kunci app</string>
+    <string name="settings_widgets">Widget</string>
+    <string name="settings_widgets_summary">Cuaca &amp; Sedang Diputar</string>
+    <string name="settings_companion">Pendamping web</string>
+    <string name="settings_companion_summary">Atur peluncur dari browser</string>
     <string name="settings_search">Cari aplikasi</string>
     <string name="settings_search_summary">Temukan aplikasi terpasang</string>
     <string name="settings_auto_start">Mulai otomatis</string>
     <string name="settings_auto_start_summary">Buka app saat TV nyala</string>
+    <string name="settings_backup">Cadangan</string>
+    <string name="settings_backup_summary">Ekspor atau impor JSON</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_about_summary">Versi &amp; info tema</string>
 
@@ -27,6 +39,10 @@
     <string name="appearance_sort_custom">Kustom</string>
     <string name="appearance_sort_recent">Terakhir dibuka</string>
     <string name="appearance_sort_name">A–Z</string>
+    <string name="appearance_home_layout">Tata letak beranda</string>
+    <string name="appearance_layout_carousel">Karousel</string>
+    <string name="appearance_layout_grid">Kisi</string>
+    <string name="appearance_layout_spotlight_grid">Baris Grup</string>
     <string name="appearance_tile_style">Gaya kartu</string>
     <string name="appearance_tile_auto">Otomatis</string>
     <string name="appearance_tile_icon">Kartu ikon</string>
@@ -43,6 +59,8 @@
     <string name="appearance_clock_compact">Ringkas</string>
     <string name="appearance_clock_editorial">Editorial</string>
     <string name="appearance_clock_hidden">Tersembunyi</string>
+    <string name="appearance_icon_pack">Paket ikon</string>
+    <string name="appearance_icon_pack_default">Bawaan sistem</string>
     <string name="appearance_preview">Pratinjau Langsung</string>
 
     <!-- Kategori tema -->
@@ -108,6 +126,104 @@
     <string name="wallpaper_ambient_mins">%1$d mnt</string>
     <string name="wallpaper_none">Memakai latar bawaan tema aktif</string>
     <string name="wallpaper_chosen">Gambar kustom sedang aktif</string>
+    <string name="wallpaper_slideshow">Slideshow wallpaper</string>
+    <string name="wallpaper_slideshow_add_photos">Tambah foto slideshow</string>
+    <string name="wallpaper_slideshow_pick_folder">Pilih folder</string>
+    <string name="wallpaper_slideshow_clear">Hapus slideshow</string>
+    <string name="wallpaper_slideshow_empty">Belum ada foto slideshow</string>
+    <string name="wallpaper_slideshow_count">%1$d foto dalam slideshow</string>
+    <string name="wallpaper_slideshow_remove">Hapus foto</string>
+    <string name="wallpaper_no_picker">Pemilih file tidak tersedia di TV ini. Gunakan preset bawaan di bawah atau unggah gambar lewat Web Companion.</string>
+    <string name="wallpaper_no_folder_picker">Pemilih folder tidak didukung di TV ini. Gunakan preset bawaan atau unggah wallpaper lewat Web Companion.</string>
+
+    <!-- Pintasan -->
+    <string name="shortcuts_title">Pintasan kustom</string>
+    <string name="shortcuts_add">Tambah pintasan</string>
+    <string name="shortcuts_empty">Belum ada pintasan kustom. Tambahkan situs web, deep link, atau input TV.</string>
+    <string name="shortcuts_delete">Hapus pintasan</string>
+    <string name="shortcuts_dialog_title">Pintasan baru</string>
+    <string name="shortcuts_kind">Jenis pintasan</string>
+    <string name="shortcuts_kind_url">URL</string>
+    <string name="shortcuts_kind_deep_link">Deep Link</string>
+    <string name="shortcuts_kind_tv_input">Input TV</string>
+    <string name="shortcuts_label">Label</string>
+    <string name="shortcuts_label_hint">mis. YouTube Web atau HDMI 1</string>
+    <string name="shortcuts_target">Target</string>
+    <string name="shortcuts_target_hint_url">https://contoh.com</string>
+    <string name="shortcuts_target_hint_deep_link">app://aksi atau intent://…</string>
+    <string name="shortcuts_target_hint_tv_input">com.android.tv/.MainActivity atau ID input</string>
+    <string name="shortcuts_category">Kategori</string>
+    <string name="shortcuts_cat_tv">TV</string>
+    <string name="shortcuts_cat_games">Gim</string>
+    <string name="shortcuts_cat_media">Media</string>
+    <string name="shortcuts_cat_other">Lainnya</string>
+    <string name="shortcuts_cancel">Batal</string>
+    <string name="shortcuts_save">Simpan</string>
+
+    <!-- Kontrol orang tua -->
+    <string name="parental_title">Kontrol orang tua</string>
+    <string name="parental_pin_active">PIN 4 digit aktif</string>
+    <string name="parental_pin_not_set">PIN belum diatur</string>
+    <string name="parental_set_pin">Atur PIN</string>
+    <string name="parental_change_pin">Ubah PIN</string>
+    <string name="parental_remove_pin">Hapus PIN</string>
+    <string name="parental_kid_mode_on">Mode Anak: Aktif</string>
+    <string name="parental_kid_mode_off">Mode Anak: Mati</string>
+    <string name="parental_lock_settings_on">Kunci Setelan: Aktif</string>
+    <string name="parental_lock_settings_off">Kunci Setelan: Mati</string>
+    <string name="parental_pin_required_hint">Atur PIN 4 digit untuk mengaktifkan Mode Anak dan Kunci Setelan.</string>
+    <string name="parental_app_locks">Kunci aplikasi (%1$d dikunci)</string>
+    <string name="parental_app_locked">Dikunci</string>
+    <string name="parental_app_unlocked">Terbuka</string>
+    <string name="parental_pin_dialog_set">Atur PIN 4 digit</string>
+    <string name="parental_pin_dialog_confirm">Konfirmasi PIN 4 digit</string>
+    <string name="parental_pin_dialog_verify_change">Masukkan PIN saat ini</string>
+    <string name="parental_pin_dialog_verify_remove">Masukkan PIN untuk menghapus</string>
+    <string name="parental_pin_error_incorrect">PIN salah. Coba lagi.</string>
+    <string name="parental_pin_error_mismatch">PIN tidak cocok. Coba lagi.</string>
+
+    <!-- Widget -->
+    <string name="widgets_title">Widget &amp; Kartu</string>
+    <string name="widgets_weather_title">Widget cuaca</string>
+    <string name="widgets_weather_on">Cuaca: Aktif</string>
+    <string name="widgets_weather_off">Cuaca: Mati</string>
+    <string name="widgets_weather_selected_city">Kota: %1$s</string>
+    <string name="widgets_weather_no_city">Belum ada kota dipilih. Cari kota di bawah.</string>
+    <string name="widgets_weather_city_hint">Cari kota (mis. Jakarta)…</string>
+    <string name="widgets_weather_search">Cari</string>
+    <string name="widgets_weather_searching">Mencari…</string>
+    <string name="widgets_weather_search_error">Gagal mencari kota. Periksa koneksi lalu coba lagi.</string>
+    <string name="widgets_weather_no_results">Tidak ada kota yang cocok.</string>
+    <string name="widgets_weather_refresh">Segarkan cuaca</string>
+    <string name="widgets_weather_refreshing">Menyegarkan…</string>
+    <string name="widgets_weather_current">%1$d°C · %2$s · %3$s</string>
+    <string name="widgets_weather_condition_clear">Cerah</string>
+    <string name="widgets_weather_condition_cloudy">Berawan</string>
+    <string name="widgets_weather_condition_fog">Berkabut</string>
+    <string name="widgets_weather_condition_rain">Hujan</string>
+    <string name="widgets_weather_condition_storm">Badai</string>
+    <string name="widgets_weather_condition_snow">Salju</string>
+    <string name="widgets_media_title">Kartu media Sedang Diputar</string>
+    <string name="widgets_media_access_granted">Izin diberikan</string>
+    <string name="widgets_media_access_not_granted">Izin belum diberikan</string>
+    <string name="widgets_media_access_hint">Berikan Akses Notifikasi agar layar beranda dapat menampilkan media yang sedang diputar.</string>
+    <string name="widgets_media_open_settings">Buka Pengaturan Akses Notifikasi</string>
+    <string name="widgets_media_playing">Memutar</string>
+    <string name="widgets_media_paused">Dijeda</string>
+    <string name="widgets_media_nothing_playing">Tidak ada media yang sedang diputar saat ini.</string>
+
+    <!-- Pendamping Web -->
+    <string name="companion_title">Pendamping web</string>
+    <string name="companion_description">Jalankan server Wi-Fi lokal untuk mengelola peluncur TV dari ponsel atau komputer di jaringan yang sama.</string>
+    <string name="companion_status_running">Berjalan</string>
+    <string name="companion_status_stopped">Berhenti</string>
+    <string name="companion_start">Jalankan server</string>
+    <string name="companion_stop">Hentikan server</string>
+    <string name="companion_open_in_browser">Buka alamat ini di browser Anda:</string>
+    <string name="companion_actions_title">Tindakan browser yang didukung</string>
+    <string name="companion_action_apps">Ubah urutan dan ganti nama aplikasi</string>
+    <string name="companion_action_wallpaper">Unggah gambar wallpaper kustom</string>
+    <string name="companion_action_backup">Ekspor dan pulihkan cadangan peluncur</string>
 
     <!-- Pencarian -->
     <string name="search_title">Cari aplikasi</string>
@@ -120,6 +236,26 @@
     <!-- Mulai otomatis -->
     <string name="auto_start_title">Mulai otomatis</string>
     <string name="auto_start_none">Tidak ada</string>
+    <string name="auto_start_overlay_title">Tampilkan di atas aplikasi lain</string>
+    <string name="auto_start_overlay_granted">Diizinkan</string>
+    <string name="auto_start_overlay_missing">Perlu di Android 10+</string>
+    <string name="auto_start_overlay_hint">Diperlukan di Android 10+ agar aplikasi terpilih dapat terbuka otomatis setelah TV menyala.</string>
+    <string name="auto_start_overlay_allow">Izinkan tampil di atas aplikasi lain</string>
+
+    <!-- Cadangan -->
+    <string name="backup_title">Cadangan &amp; pulihkan</string>
+    <string name="backup_description">Ekspor tampilan peluncur, urutan aplikasi, aplikasi tersembunyi, nama kustom, wallpaper, dan mulai otomatis ke berkas JSON, atau pulihkan dari cadangan tersimpan.</string>
+    <string name="backup_export">Ekspor cadangan</string>
+    <string name="backup_export_summary">Simpan setelan sebagai berkas JSON</string>
+    <string name="backup_import">Impor cadangan</string>
+    <string name="backup_import_summary">Pulihkan setelan dari berkas JSON</string>
+    <string name="backup_working">Memproses…</string>
+    <string name="backup_exported">Cadangan berhasil diekspor.</string>
+    <string name="backup_imported">%1$d bagian berhasil dipulihkan.</string>
+    <string name="backup_imported_with_skipped">%1$d bagian dipulihkan (%2$d item dilewati).</string>
+    <string name="backup_error_export">Gagal mengekspor cadangan. Silakan coba lagi.</string>
+    <string name="backup_error_import">Gagal mengimpor cadangan. Pastikan berkas adalah cadangan Nyawit yang valid.</string>
+    <string name="backup_error_no_picker">Pemilih berkas tidak tersedia di perangkat ini.</string>
 
     <!-- Tentang -->
     <string name="about_title">Tentang</string>
@@ -145,4 +281,30 @@
     <string name="update_error_check">Tidak bisa memeriksa pembaruan. Periksa koneksi lalu coba lagi.</string>
     <string name="update_error_download">Pengunduhan gagal. Silakan coba lagi.</string>
     <string name="update_error_install">Tidak bisa membuka installer. Silakan coba lagi.</string>
+    <!-- Peluncur bawaan -->
+    <string name="default_launcher_title">Peluncur bawaan</string>
+    <string name="default_launcher_status_title">Status saat ini</string>
+    <string name="default_launcher_refresh">Segarkan</string>
+    <string name="default_launcher_system_label">Bawaan Sistem</string>
+    <string name="default_launcher_system_default">Bawaan</string>
+    <string name="default_launcher_system_not_default">Bukan bawaan</string>
+    <string name="default_launcher_system_current">Saat ini: %1$s</string>
+    <string name="default_launcher_override_label">Pengganti Tombol Home</string>
+    <string name="default_launcher_override_active">Aktif</string>
+    <string name="default_launcher_override_inactive">Belum aktif</string>
+    <string name="default_launcher_system_section_title">Beranda Bawaan Sistem</string>
+    <string name="default_launcher_system_description">Jadikan Nyawit Launcher sebagai aplikasi Beranda sistem jika TV Anda mengizinkannya.</string>
+    <string name="default_launcher_oem_note">Catatan: Banyak pabrikan TV mengunci pemilih Beranda sistem atau meresetnya setelah restart. Jika dialog tidak muncul, gunakan Pengganti Tombol Home Tanpa ADB di bawah.</string>
+    <string name="default_launcher_set_system_button">Jadikan Beranda Bawaan Sistem</string>
+    <string name="default_launcher_no_system_dialog">TV ini memblokir atau tidak menyediakan dialog pemilih Beranda sistem. Gunakan Pengganti Tombol Home Tanpa ADB di bawah.</string>
+    <string name="default_launcher_dismiss">Tutup</string>
+    <string name="default_launcher_override_section_title">Pengganti Tombol Home Tanpa ADB</string>
+    <string name="default_launcher_override_description">Menggunakan Aksesibilitas untuk membuka Nyawit Launcher setiap kali tombol Home di remot ditekan, tanpa ADB atau komputer.</string>
+    <string name="default_launcher_step_1">1. Pilih \"Buka Pengaturan Aksesibilitas\" di bawah.</string>
+    <string name="default_launcher_step_2">2. Cari \"Nyawit Launcher\" di layanan Aksesibilitas lalu aktifkan.</string>
+    <string name="default_launcher_step_3">3. Kembali ke sini dan pastikan \"Cegat tombol Home\" aktif.</string>
+    <string name="default_launcher_open_accessibility">Buka Pengaturan Aksesibilitas</string>
+    <string name="default_launcher_intercept_home">Cegat tombol Home</string>
+    <string name="default_launcher_toggle_on">Aktif</string>
+    <string name="default_launcher_toggle_off">Nonaktif</string>
 </resources>

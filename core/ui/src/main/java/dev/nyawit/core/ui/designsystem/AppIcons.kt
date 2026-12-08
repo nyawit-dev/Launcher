@@ -242,6 +242,83 @@ object AppIcons {
         }
     }
 
+    val Backup: ImageVector by lazy {
+        strokeIcon("Backup") {
+            moveTo(5f, 15f); verticalLineTo(19f); horizontalLineTo(19f); verticalLineTo(15f)
+            moveTo(12f, 4f); verticalLineTo(14f)
+            moveTo(8.5f, 10.5f); lineTo(12f, 14f); lineTo(15.5f, 10.5f)
+        }
+    }
+
+    val Storage: ImageVector by lazy {
+        strokeIcon("Storage") {
+            moveTo(4f, 6f); horizontalLineTo(20f); verticalLineTo(11f); horizontalLineTo(4f); close()
+            moveTo(4f, 13f); horizontalLineTo(20f); verticalLineTo(18f); horizontalLineTo(4f); close()
+            moveTo(8f, 8.5f); lineTo(8.2f, 8.5f)
+            moveTo(8f, 15.5f); lineTo(8.2f, 15.5f)
+        }
+    }
+
+    val Lock: ImageVector by lazy {
+        strokeIcon("Lock") {
+            moveTo(6f, 11f); horizontalLineTo(18f); verticalLineTo(20f); horizontalLineTo(6f); close()
+            moveTo(8.5f, 11f); verticalLineTo(8f)
+            arcTo(3.5f, 3.5f, 0f, true, true, 15.5f, 8f)
+            verticalLineTo(11f)
+        }
+    }
+
+    val Link: ImageVector by lazy {
+        strokeIcon("Link") {
+            moveTo(10f, 13f); arcTo(4f, 4f, 0f, false, true, 10f, 7f); lineTo(12f, 5f)
+            arcTo(4f, 4f, 0f, false, true, 18f, 11f); lineTo(16f, 13f)
+            moveTo(14f, 11f); arcTo(4f, 4f, 0f, false, true, 14f, 17f); lineTo(12f, 19f)
+            arcTo(4f, 4f, 0f, false, true, 6f, 13f); lineTo(8f, 11f)
+        }
+    }
+
+    val Plus: ImageVector by lazy {
+        strokeIcon("Plus") {
+            moveTo(12f, 5f); verticalLineTo(19f)
+            moveTo(5f, 12f); horizontalLineTo(19f)
+        }
+    }
+
+    val Music: ImageVector by lazy {
+        strokeIcon("Music") {
+            moveTo(9f, 18f); verticalLineTo(6f); lineTo(19f, 4f); verticalLineTo(16f)
+            moveTo(6.5f, 18f); arcTo(2.5f, 2.5f, 0f, true, false, 9f, 15.5f)
+            moveTo(16.5f, 16f); arcTo(2.5f, 2.5f, 0f, true, false, 19f, 13.5f)
+        }
+    }
+
+    val Globe: ImageVector by lazy {
+        strokeIcon("Globe") {
+            moveTo(12f, 3f); arcTo(9f, 9f, 0f, true, false, 12f, 21f); arcTo(9f, 9f, 0f, true, false, 12f, 3f); close()
+            moveTo(3.5f, 9.5f); horizontalLineTo(20.5f)
+            moveTo(3.5f, 14.5f); horizontalLineTo(20.5f)
+            moveTo(12f, 3f); curveTo(9.5f, 7f, 9.5f, 17f, 12f, 21f)
+            moveTo(12f, 3f); curveTo(14.5f, 7f, 14.5f, 17f, 12f, 21f)
+        }
+    }
+
+    val Cloud: ImageVector by lazy {
+        strokeIcon("Cloud") {
+            moveTo(7f, 18f); horizontalLineTo(17.5f)
+            arcTo(3.5f, 3.5f, 0f, false, false, 18f, 11f)
+            arcTo(5f, 5f, 0f, false, false, 8.2f, 9.5f)
+            arcTo(4f, 4f, 0f, false, false, 7f, 18f); close()
+        }
+    }
+
+    val Home: ImageVector by lazy {
+        strokeIcon("Home") {
+            moveTo(3f, 10.5f); lineTo(12f, 3.5f); lineTo(21f, 10.5f)
+            moveTo(5.5f, 9f); verticalLineTo(20f); horizontalLineTo(18.5f); verticalLineTo(9f)
+            moveTo(10f, 20f); verticalLineTo(14f); horizontalLineTo(14f); verticalLineTo(20f)
+        }
+    }
+
     private inline fun strokeIcon(
         name: String,
         block: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit,

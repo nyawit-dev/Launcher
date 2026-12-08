@@ -1,4 +1,4 @@
 package dev.nyawit.feature.settings
 
 /** What the settings panel opens. */
-enum class SettingsEntry { APPEARANCE, HIDE_APPS, WALLPAPER, SEARCH, AUTO_START, ABOUT }
+enum class SettingsEntry { APPEARANCE, DEFAULT_LAUNCHER, HIDE_APPS, WALLPAPER, SHORTCUTS, PARENTAL, WIDGETS, COMPANION, SEARCH, AUTO_START, BACKUP, ABOUT }

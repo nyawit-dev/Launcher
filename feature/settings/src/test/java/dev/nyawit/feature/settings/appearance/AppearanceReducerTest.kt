@@ -65,4 +65,19 @@ class AppearanceReducerTest {
         assertEquals(AppSortOrder.RECENT, withLayout.appearance.sortOrder)
         assertEquals(HomeLayout.SPOTLIGHT_GRID, withLayout.appearance.homeLayout)
     }
+
+    @Test
+    fun `icon pack selection updates and clears iconPackPackage`() {
+        val selected = reduceAppearance(
+            AppearanceState(),
+            AppearanceIntent.IconPackSelected("com.example.iconpack"),
+        ).state
+        assertEquals("com.example.iconpack", selected.appearance.iconPackPackage)
+
+        val cleared = reduceAppearance(
+            selected,
+            AppearanceIntent.IconPackSelected(null),
+        ).state
+        assertEquals(null, cleared.appearance.iconPackPackage)
+    }
 }

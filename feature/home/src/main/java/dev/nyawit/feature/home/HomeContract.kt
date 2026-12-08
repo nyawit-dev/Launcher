@@ -11,12 +11,19 @@ import dev.nyawit.domain.apps.Category
 import dev.nyawit.domain.apps.HomeApp
 import dev.nyawit.domain.apps.InstalledApp
 import dev.nyawit.domain.clock.ClockReading
+import dev.nyawit.domain.media.NowPlayingInfo
+import dev.nyawit.domain.pictures.WallpaperConfig
+import dev.nyawit.domain.security.ParentalControlConfig
+import dev.nyawit.domain.shortcuts.ShortcutTile
 import dev.nyawit.domain.system.SystemStatus
+import dev.nyawit.domain.weather.WeatherInfo
+import dev.nyawit.domain.weather.WeatherSettingsConfig
 
 /** Everything the home screen shows, at one moment. */
 @Immutable
 data class HomeState(
     val installed: List<InstalledApp> = emptyList(),
+    val shortcuts: List<ShortcutTile> = emptyList(),
     val order: List<String> = emptyList(),
     val customizations: Map<String, AppCustomization> = emptyMap(),
     val appearance: Appearance = Appearance.Default,
@@ -27,10 +34,17 @@ data class HomeState(
     val clock: ClockReading? = null,
     val googleAccount: GoogleAccount? = null,
     val systemStatus: SystemStatus = SystemStatus(),
+    val security: ParentalControlConfig = ParentalControlConfig(),
+    val wallpaperConfig: WallpaperConfig = WallpaperConfig(),
+    val activeWallpaperUri: String? = null,
+    val weatherConfig: WeatherSettingsConfig = WeatherSettingsConfig(),
+    val weather: WeatherInfo? = null,
+    val nowPlaying: NowPlayingInfo? = null,
     val menu: TileMenuState? = null,
     val move: MoveState? = null,
     val rename: RenameState? = null,
     val categoryPicker: CategoryPickerState? = null,
+    val pinPrompt: PinPrompt? = null,
     val wallpaperUri: String? = null,
     val loading: Boolean = true,
 ) : UiState {
@@ -72,8 +86,29 @@ data class MoveState(val keys: List<String>, val index: Int) {
     val movingKey: String get() = keys[index]
 }
 
+/** Action gated behind the parental-control PIN prompt. */
+@Immutable
+sealed interface PinPrompt {
+    data class OpenApp(val app: InstalledApp) : PinPrompt
+    data object OpenSettings : PinPrompt
+    data object ToggleKidMode : PinPrompt
+}
+
 /** What a tile's menu offers. */
-enum class TileAction { OPEN, PIN, MOVE, CATEGORY, RENAME, HIDE, APP_INFO, UNINSTALL }
+enum class TileAction {
+    OPEN,
+    PIN,
+    MOVE,
+    CATEGORY,
+    RENAME,
+    SET_CUSTOM_ICON,
+    SET_CUSTOM_BANNER,
+    CLEAR_CUSTOM_ARTWORK,
+    TOGGLE_LOCK,
+    HIDE,
+    APP_INFO,
+    UNINSTALL,
+}
 
 /** What the user (or the device) wants from the home screen. */
 sealed interface HomeIntent : UiIntent {
@@ -90,14 +125,24 @@ sealed interface HomeIntent : UiIntent {
     data object BluetoothClicked : HomeIntent
     data object SystemSettingsClicked : HomeIntent
     data object TvInputClicked : HomeIntent
+    data object ToggleKidModeClicked : HomeIntent
     data class AppsChanged(val installed: List<InstalledApp>) : HomeIntent
+    data class ShortcutsChanged(val shortcuts: List<ShortcutTile>) : HomeIntent
     data class OrderChanged(val order: List<String>) : HomeIntent
     data class CustomizationsChanged(val customizations: Map<String, AppCustomization>) : HomeIntent
     data class AppearanceChanged(val appearance: Appearance) : HomeIntent
     data class WallpaperChanged(val uri: String?) : HomeIntent
+    data class WallpaperConfigChanged(val config: WallpaperConfig) : HomeIntent
     data class ClockChanged(val reading: ClockReading) : HomeIntent
     data class GoogleAccountChanged(val account: GoogleAccount?) : HomeIntent
     data class SystemStatusChanged(val status: SystemStatus) : HomeIntent
+    data class SecurityChanged(val security: ParentalControlConfig) : HomeIntent
+    data class WeatherConfigChanged(val config: WeatherSettingsConfig) : HomeIntent
+    data class WeatherChanged(val weather: WeatherInfo?) : HomeIntent
+    data class NowPlayingChanged(val nowPlaying: NowPlayingInfo?) : HomeIntent
+    data object MediaPlayPauseClicked : HomeIntent
+    data object MediaNextClicked : HomeIntent
+    data object MediaPreviousClicked : HomeIntent
     data class MenuAction(val action: TileAction) : HomeIntent
     data object MenuDismissed : HomeIntent
     data object MoveLeft : HomeIntent
@@ -108,6 +153,11 @@ sealed interface HomeIntent : UiIntent {
     data object RenameDismissed : HomeIntent
     data class CategoryAssigned(val category: Category?) : HomeIntent
     data object CategoryPickerDismissed : HomeIntent
+    data object PinVerified : HomeIntent
+    data object PinDismissed : HomeIntent
+    data class SetCustomArtwork(val key: String, val path: String, val isBanner: Boolean) : HomeIntent
+    data class ClearCustomArtwork(val key: String) : HomeIntent
+    data class ToggleLockApp(val key: String) : HomeIntent
 }
 
 /** What happens once, outside the state. */
@@ -122,4 +172,15 @@ sealed interface HomeEffect : UiEffect {
     data object OpenBluetoothSettings : HomeEffect
     data object OpenSystemSettings : HomeEffect
     data object OpenTvInputs : HomeEffect
+    data class ToggleKidMode(val enabled: Boolean) : HomeEffect
+    data class PickCustomArtwork(
+        val app: InstalledApp,
+        val isBanner: Boolean,
+        val oldPath: String? = null,
+    ) : HomeEffect
+    data class ClearCustomArtwork(
+        val app: InstalledApp,
+        val iconPath: String?,
+        val bannerPath: String?,
+    ) : HomeEffect
 }

@@ -13,6 +13,14 @@
     <string name="home_status_bluetooth">Bluetooth settings</string>
     <string name="home_status_tv_input">TV inputs</string>
     <string name="home_status_system_settings">System settings</string>
+    <string name="home_status_storage_free">%1$s free</string>
+    <string name="home_status_storage_ram">%1$s · %2$s RAM</string>
+    <string name="home_status_storage_desc">Storage and memory</string>
+    <string name="home_section_pinned">Pinned</string>
+    <string name="home_section_tv">TV Apps</string>
+    <string name="home_section_games">Games</string>
+    <string name="home_section_media">Media</string>
+    <string name="home_section_other">Other</string>
     <string name="home_move_title">Moving %1$s</string>
     <string name="home_move_hint">◀ ▶ move · OK save · Back cancel</string>
     <string name="home_hint_bar">◀ ▶ Browse · OK Open · Hold OK Options</string>
@@ -22,10 +30,21 @@
     <string name="home_badge_app">App</string>
     <string name="home_badge_pinned">Pinned</string>
     <string name="home_badge_new">New</string>
+    <string name="home_badge_shortcut">Shortcut</string>
+    <string name="home_badge_locked">Locked</string>
+    <string name="home_kid_mode_on">Kid Mode</string>
+    <string name="home_kid_mode_off">Kid Mode: Off</string>
     <string name="home_version">v%1$s</string>
     <string name="home_version_unknown">System</string>
     <string name="home_desc_fallback">%1$s · %2$s</string>
     <string name="home_ambient_wake">Press any key to wake</string>
+    <string name="home_weather_temp">%1$d°C</string>
+    <string name="home_weather_desc">Weather</string>
+    <string name="home_media_icon_desc">Now playing</string>
+    <string name="home_media_play">Play</string>
+    <string name="home_media_pause">Pause</string>
+    <string name="home_media_next">Next track</string>
+    <string name="home_media_previous">Previous track</string>
 
     <!-- A tile's menu -->
     <string name="tile_menu_open">Open</string>
@@ -34,9 +53,15 @@
     <string name="tile_menu_move">Move</string>
     <string name="tile_menu_category">Change category</string>
     <string name="tile_menu_rename">Rename</string>
+    <string name="tile_menu_set_custom_icon">Set custom icon</string>
+    <string name="tile_menu_set_custom_banner">Set custom banner</string>
+    <string name="tile_menu_clear_custom_artwork">Reset custom artwork</string>
+    <string name="tile_menu_lock">Lock</string>
+    <string name="tile_menu_unlock">Unlock</string>
     <string name="tile_menu_hide">Hide</string>
     <string name="tile_menu_app_info">App info</string>
     <string name="tile_menu_uninstall">Uninstall</string>
+    <string name="tile_menu_remove_shortcut">Remove shortcut</string>
 
     <!-- Category picker -->
     <string name="category_picker_title">Category for %1$s</string>
@@ -46,4 +71,13 @@
     <string name="rename_title">Rename %1$s</string>
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
+
+    <!-- PIN prompt -->
+    <string name="pin_prompt_open_app">Enter PIN for %1$s</string>
+    <string name="pin_prompt_settings">Enter PIN for Settings</string>
+    <string name="pin_prompt_kid_mode">Enter PIN to exit Kid Mode</string>
+    <string name="pin_wrong">Incorrect PIN. Try again.</string>
+    <string name="pin_backspace">⌫</string>
+    <string name="pin_confirm">Confirm</string>
+    <string name="home_no_file_picker">No file picker app available on this TV.</string>
 </resources>

@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.map
 
 /**
  * [AppCustomizations] in one preferences file: hidden apps, pinned apps, renamed apps ([NAME_PREFIX]),
- * manual category overrides ([CAT_PREFIX]), and recent launch timestamps ([OPENED_PREFIX]).
+ * manual category overrides ([CAT_PREFIX]), recent launch timestamps ([OPENED_PREFIX]),
+ * and custom icon/banner paths ([ICON_PREFIX], [BANNER_PREFIX]).
  */
 class PreferencesAppCustomizations(context: Context) : AppCustomizations {
 
@@ -53,12 +54,26 @@ class PreferencesAppCustomizations(context: Context) : AppCustomizations {
         preferences.edit().putLong(OPENED_PREFIX + key, timestampMillis).apply()
     }
 
+    override fun setCustomIcon(key: String, path: String?) {
+        preferences.edit().apply {
+            if (path.isNullOrBlank()) remove(ICON_PREFIX + key) else putString(ICON_PREFIX + key, path)
+        }.apply()
+    }
+
+    override fun setCustomBanner(key: String, path: String?) {
+        preferences.edit().apply {
+            if (path.isNullOrBlank()) remove(BANNER_PREFIX + key) else putString(BANNER_PREFIX + key, path)
+        }.apply()
+    }
+
     private fun read(): Map<String, AppCustomization> {
         val hidden = preferences.getStringSet(KEY_HIDDEN, emptySet()).orEmpty()
         val pinned = preferences.getStringSet(KEY_PINNED, emptySet()).orEmpty()
         val names = mutableMapOf<String, String>()
         val categories = mutableMapOf<String, Category>()
         val opened = mutableMapOf<String, Long>()
+        val icons = mutableMapOf<String, String>()
+        val banners = mutableMapOf<String, String>()
 
         preferences.all.forEach { (prefKey, value) ->
             when {
@@ -72,10 +87,16 @@ class PreferencesAppCustomizations(context: Context) : AppCustomizations {
 
                 prefKey.startsWith(OPENED_PREFIX) && value is Long ->
                     opened[prefKey.removePrefix(OPENED_PREFIX)] = value
+
+                prefKey.startsWith(ICON_PREFIX) && value is String ->
+                    icons[prefKey.removePrefix(ICON_PREFIX)] = value
+
+                prefKey.startsWith(BANNER_PREFIX) && value is String ->
+                    banners[prefKey.removePrefix(BANNER_PREFIX)] = value
             }
         }
 
-        val keys = hidden + pinned + names.keys + categories.keys + opened.keys
+        val keys = hidden + pinned + names.keys + categories.keys + opened.keys + icons.keys + banners.keys
         return keys.associateWith { key ->
             AppCustomization(
                 name = names[key],
@@ -83,6 +104,8 @@ class PreferencesAppCustomizations(context: Context) : AppCustomizations {
                 pinned = key in pinned,
                 categoryOverride = categories[key],
                 lastOpenedAt = opened[key] ?: 0L,
+                customIconPath = icons[key],
+                customBannerPath = banners[key],
             )
         }
     }
@@ -94,5 +117,7 @@ class PreferencesAppCustomizations(context: Context) : AppCustomizations {
         const val NAME_PREFIX = "name:"
         const val CAT_PREFIX = "cat:"
         const val OPENED_PREFIX = "opened:"
+        const val ICON_PREFIX = "icon:"
+        const val BANNER_PREFIX = "banner:"
     }
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_launcher_service_desc">Only detects when the stock TV launcher opens so the Home button can redirect to Nyawit Launcher without ADB. Does not read screen content.</string>
+</resources>

@@ -3,6 +3,7 @@ package dev.nyawit.launcher
 import android.accounts.AccountManager
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Bitmap
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -37,10 +38,22 @@ import dev.nyawit.feature.settings.SettingsEntry
 import dev.nyawit.feature.settings.SettingsScreen
 import dev.nyawit.feature.settings.appearance.AppearanceRoute
 import dev.nyawit.feature.settings.appearance.AppearanceViewModel
+import dev.nyawit.feature.settings.backup.BackupRoute
+import dev.nyawit.feature.settings.backup.BackupViewModel
+import dev.nyawit.feature.settings.companion.CompanionRoute
+import dev.nyawit.feature.settings.companion.CompanionViewModel
 import dev.nyawit.feature.settings.hideapps.HideAppsRoute
 import dev.nyawit.feature.settings.hideapps.HideAppsViewModel
+import dev.nyawit.feature.settings.launcher.DefaultLauncherRoute
+import dev.nyawit.feature.settings.launcher.DefaultLauncherViewModel
+import dev.nyawit.feature.settings.parental.ParentalRoute
+import dev.nyawit.feature.settings.parental.ParentalViewModel
 import dev.nyawit.feature.settings.pictures.WallpaperRoute
 import dev.nyawit.feature.settings.pictures.WallpaperViewModel
+import dev.nyawit.feature.settings.shortcuts.ShortcutsRoute
+import dev.nyawit.feature.settings.shortcuts.ShortcutsViewModel
+import dev.nyawit.feature.settings.widgets.WidgetsRoute
+import dev.nyawit.feature.settings.widgets.WidgetsViewModel
 import dev.nyawit.launcher.di.AppGraph
 import dev.nyawit.launcher.di.viewModelFactory
 
@@ -172,6 +185,10 @@ private fun ScreenContent(
                         clock = graph.clock,
                         googleAccountStore = graph.googleAccountStore,
                         systemStatusMonitor = graph.systemStatusMonitor,
+                        shortcutStore = graph.shortcutStore,
+                        securitySettings = graph.securitySettings,
+                        weatherRepository = graph.weatherRepository,
+                        nowPlayingMonitor = graph.nowPlayingMonitor,
                     )
                 },
             )
@@ -190,28 +207,43 @@ private fun ScreenContent(
                 loadWallpaper = { uri, blurDp -> graph.wallpaperImages.load(uri, blurDp) },
                 loadAppIcon = { pkg, act -> graph.appArtworks.load(pkg, act).icon },
                 loadAppBanner = { pkg, act -> graph.appArtworks.load(pkg, act).banner },
+                loadAppArtwork = { pkg, act, customIcon, customBanner, iconPack ->
+                    val art = graph.appArtworks.load(pkg, act, customIcon, customBanner, iconPack)
+                    art.icon to art.banner
+                },
+                saveCustomArtwork = { key, uri, isBanner ->
+                    graph.appArtworks.saveCustomArtwork(key, uri, isBanner)
+                },
+                deleteCustomArtwork = { path -> graph.appArtworks.deleteCustomArtwork(path) },
+                invalidateArtwork = { pkg, act -> graph.appArtworks.invalidate(pkg, act) },
+                verifyPin = { pin -> graph.securitySettings.verifyPin(pin) },
+                onToggleKidMode = { enabled -> graph.securitySettings.setKidMode(enabled) },
             )
         }
 
         Screen.Search -> {
+            val loadAppIcon = rememberThemedAppIconLoader(graph)
             val viewModel: SearchViewModel = viewModel(
                 factory = viewModelFactory { SearchViewModel(graph.installedApps) },
             )
             SearchRoute(
                 viewModel = viewModel,
                 onOpenApp = onOpenApp,
-                loadAppIcon = { pkg, act -> graph.appArtworks.load(pkg, act).icon },
+                loadAppIcon = loadAppIcon,
                 fullScreen = true,
             )
         }
 
         Screen.Settings -> {
+            val loadAppIcon = rememberThemedAppIconLoader(graph)
             SettingsScreen(
                 detailContent = { entry ->
                     when (entry) {
                         SettingsEntry.APPEARANCE -> {
                             val viewModel: AppearanceViewModel = viewModel(
-                                factory = viewModelFactory { AppearanceViewModel(graph.appearanceSettings) },
+                                factory = viewModelFactory {
+                                    AppearanceViewModel(graph.appearanceSettings, graph.iconPackStore)
+                                },
                             )
                             AppearanceRoute(viewModel)
                         }
@@ -224,7 +256,7 @@ private fun ScreenContent(
                             )
                             HideAppsRoute(
                                 viewModel = viewModel,
-                                loadAppIcon = { pkg, act -> graph.appArtworks.load(pkg, act).icon },
+                                loadAppIcon = loadAppIcon,
                             )
                         }
 
@@ -234,7 +266,47 @@ private fun ScreenContent(
                                     WallpaperViewModel(graph.wallpaperSettings, graph.appearanceSettings)
                                 },
                             )
-                            WallpaperRoute(viewModel)
+                            WallpaperRoute(
+                                viewModel = viewModel,
+                                listFolderImages = { uri -> graph.wallpaperImages.listFolderImages(uri) },
+                            )
+                        }
+
+                        SettingsEntry.SHORTCUTS -> {
+                            val viewModel: ShortcutsViewModel = viewModel(
+                                factory = viewModelFactory { ShortcutsViewModel(graph.shortcutStore) },
+                            )
+                            ShortcutsRoute(viewModel)
+                        }
+
+                        SettingsEntry.WIDGETS -> {
+                            val viewModel: WidgetsViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    WidgetsViewModel(graph.weatherRepository, graph.nowPlayingMonitor)
+                                },
+                            )
+                            WidgetsRoute(viewModel)
+                        }
+
+                        SettingsEntry.COMPANION -> {
+                            val viewModel: CompanionViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    CompanionViewModel(graph.webCompanionServer)
+                                },
+                            )
+                            CompanionRoute(viewModel)
+                        }
+
+                        SettingsEntry.PARENTAL -> {
+                            val viewModel: ParentalViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    ParentalViewModel(graph.installedApps, graph.securitySettings)
+                                },
+                            )
+                            ParentalRoute(
+                                viewModel = viewModel,
+                                loadAppIcon = loadAppIcon,
+                            )
                         }
 
                         SettingsEntry.SEARCH -> {
@@ -244,7 +316,7 @@ private fun ScreenContent(
                             SearchRoute(
                                 viewModel = viewModel,
                                 onOpenApp = onOpenApp,
-                                loadAppIcon = { pkg, act -> graph.appArtworks.load(pkg, act).icon },
+                                loadAppIcon = loadAppIcon,
                                 fullScreen = false,
                             )
                         }
@@ -257,7 +329,28 @@ private fun ScreenContent(
                             )
                             AutoStartRoute(
                                 viewModel = viewModel,
-                                loadAppIcon = { pkg, act -> graph.appArtworks.load(pkg, act).icon },
+                                loadAppIcon = loadAppIcon,
+                            )
+                        }
+
+                        SettingsEntry.BACKUP -> {
+                            val viewModel: BackupViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    BackupViewModel(graph.backupManager)
+                                },
+                            )
+                            BackupRoute(viewModel)
+                        }
+
+                        SettingsEntry.DEFAULT_LAUNCHER -> {
+                            val viewModel: DefaultLauncherViewModel = viewModel(
+                                factory = viewModelFactory {
+                                    DefaultLauncherViewModel(graph.defaultLauncherController)
+                                },
+                            )
+                            DefaultLauncherRoute(
+                                viewModel = viewModel,
+                                defaultHomeIntents = { graph.buildDefaultHomeIntents() },
                             )
                         }
 
@@ -281,6 +374,27 @@ private fun ScreenContent(
                     }
                 },
             )
+        }
+    }
+}
+
+@Composable
+private fun rememberThemedAppIconLoader(graph: AppGraph): suspend (String, String) -> Bitmap? {
+    val appearance by graph.appearanceSettings.observe()
+        .collectAsStateWithLifecycle(initialValue = Appearance.Default)
+    val customizations by graph.appCustomizations.observe()
+        .collectAsStateWithLifecycle(initialValue = emptyMap())
+    val iconPackPackage = appearance.iconPackPackage
+    return remember(graph, iconPackPackage, customizations) {
+        { pkg, act ->
+            val custom = customizations["$pkg/$act"]
+            graph.appArtworks.load(
+                packageName = pkg,
+                activityName = act,
+                customIconPath = custom?.customIconPath,
+                customBannerPath = custom?.customBannerPath,
+                iconPackPackage = iconPackPackage,
+            ).icon
         }
     }
 }

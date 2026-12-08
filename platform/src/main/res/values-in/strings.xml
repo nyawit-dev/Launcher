@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_launcher_service_desc">Hanya mendeteksi saat peluncur TV bawaan terbuka agar tombol Beranda dapat dialihkan ke Nyawit Launcher tanpa ADB. Tidak membaca konten layar.</string>
+</resources>

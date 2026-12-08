@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep obsidian TV backdrop -->
+    <path
+        android:fillColor="#0A0E12"
+        android:pathData="M0,0 H320 V180 H0 Z" />
+
+    <!-- Subtle ambient forest/emerald and amber geometric accents -->
+    <path
+        android:fillColor="#13221C"
+        android:fillAlpha="0.85"
+        android:pathData="M0,0 H190 L120,180 H0 Z" />
+    <path
+        android:fillColor="#1A2C24"
+        android:fillAlpha="0.45"
+        android:pathData="M210,0 H320 V180 H150 Z" />
+    <path
+        android:fillColor="#FF8F00"
+        android:fillAlpha="0.08"
+        android:pathData="M52,30 A68,68 0 1,1 51.9,30 Z" />
+
+    <!-- Geometric TV bezel -->
+    <path
+        android:fillColor="#16202A"
+        android:strokeColor="#2EE6A8"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="1.8"
+        android:pathData="M60,58 H124 A8,8 0 0,1 132,66 V102 A8,8 0 0,1 124,110 H60 A8,8 0 0,1 52,102 V66 A8,8 0 0,1 60,58 Z" />
+
+    <!-- Inner screen -->
+    <path
+        android:fillColor="#0C1218"
+        android:pathData="M61,63 H123 A4,4 0 0,1 127,67 V101 A4,4 0 0,1 123,105 H61 A4,4 0 0,1 57,101 V67 A4,4 0 0,1 61,63 Z" />
+
+    <!-- 2x2 launcher app tiles inside the TV screen -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M66,69 H86 A3,3 0 0,1 89,72 V79 A3,3 0 0,1 86,82 H66 A3,3 0 0,1 63,79 V72 A3,3 0 0,1 66,69 Z" />
+    <path
+        android:fillColor="#2EE6A8"
+        android:fillAlpha="0.85"
+        android:pathData="M97,69 H118 A3,3 0 0,1 121,72 V79 A3,3 0 0,1 118,82 H97 A3,3 0 0,1 94,79 V72 A3,3 0 0,1 97,69 Z" />
+    <path
+        android:fillColor="#243442"
+        android:pathData="M66,86 H86 A3,3 0 0,1 89,89 V96 A3,3 0 0,1 86,99 H66 A3,3 0 0,1 63,96 V89 A3,3 0 0,1 66,86 Z" />
+    <path
+        android:fillColor="#1D2C28"
+        android:pathData="M97,86 H118 A3,3 0 0,1 121,89 V96 A3,3 0 0,1 118,99 H97 A3,3 0 0,1 94,96 V89 A3,3 0 0,1 97,86 Z" />
+
+    <!-- TV stand -->
+    <path
+        android:fillColor="#2EE6A8"
+        android:fillAlpha="0.45"
+        android:pathData="M88,110 H96 V117 H88 Z" />
+    <path
+        android:fillColor="#2EE6A8"
+        android:fillAlpha="0.65"
+        android:pathData="M78,117 H106 A2,2 0 0,1 108,119 A2,2 0 0,1 106,121 H78 A2,2 0 0,1 76,119 A2,2 0 0,1 78,117 Z" />
+
+    <!-- NYAWIT geometric wordmark -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F8FAFC"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M154,94 V72 L168,94 V72 M176,72 L183,83 L190,72 M183,83 V94 M197,94 L204,72 L211,94 M199.5,87 H208.5 M218,72 L222,94 L227,80 L232,94 L236,72 M244,72 V94 M252,72 H268 M260,72 V94" />
+
+    <!-- Accent shelf bars under wordmark -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M156,104 H204 A2,2 0 0,1 206,106 A2,2 0 0,1 204,108 H156 A2,2 0 0,1 154,106 A2,2 0 0,1 156,104 Z" />
+    <path
+        android:fillColor="#2EE6A8"
+        android:fillAlpha="0.65"
+        android:pathData="M214,104 H266 A2,2 0 0,1 268,106 A2,2 0 0,1 266,108 H214 A2,2 0 0,1 212,106 A2,2 0 0,1 214,104 Z" />
+</vector>

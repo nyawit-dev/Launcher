@@ -22,4 +22,10 @@ interface AppCustomizations {
 
     /** Records when the user launched this app so Recent sorting can prioritize it. */
     fun recordLaunch(key: String, timestampMillis: Long)
+
+    /** Sets or clears a custom app icon path/URI for [key]. */
+    fun setCustomIcon(key: String, path: String?) {}
+
+    /** Sets or clears a custom TV banner path/URI for [key]. */
+    fun setCustomBanner(key: String, path: String?) {}
 }

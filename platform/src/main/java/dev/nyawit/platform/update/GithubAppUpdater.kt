@@ -13,11 +13,13 @@ import dev.nyawit.domain.update.AppUpdater
 import dev.nyawit.domain.update.InstallOutcome
 import dev.nyawit.domain.update.compareVersions
 import dev.nyawit.domain.update.parseLatestRelease
+import dev.nyawit.domain.update.parseSha256ForAsset
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -47,6 +49,7 @@ class GithubAppUpdater(context: Context) : AppUpdater {
                     releaseName = release.releaseName,
                     notes = release.notes,
                     publishedAt = release.publishedAt,
+                    sha256Url = release.sha256Url,
                 )
             }
         } catch (e: CancellationException) {
@@ -97,6 +100,17 @@ class GithubAppUpdater(context: Context) : AppUpdater {
             if (file.length() == 0L) {
                 file.delete()
                 throw IOException("Downloaded APK is empty")
+            }
+            if (update.sha256Url.isNotBlank()) {
+                try {
+                    verifyDownloadedApk(file, update)
+                } catch (e: CancellationException) {
+                    file.delete()
+                    throw e
+                } catch (e: Exception) {
+                    file.delete()
+                    throw e
+                }
             }
             onProgress(100)
             file
@@ -184,6 +198,48 @@ class GithubAppUpdater(context: Context) : AppUpdater {
             setRequestProperty("Accept", "application/vnd.github+json")
         }
 
+    private fun verifyDownloadedApk(file: File, update: AppUpdateInfo) {
+        val sumsText = fetchText(update.sha256Url)
+        val expected = parseSha256ForAsset(sumsText, update.downloadUrl)
+            ?: parseSha256ForAsset(sumsText, update.downloadUrl.substringAfterLast('/'))
+            ?: parseSha256ForAsset(sumsText, file.name)
+            ?: return
+        val actual = sha256Hex(file)
+        if (!actual.equals(expected, ignoreCase = true)) {
+            file.delete()
+            throw IOException("Downloaded APK checksum mismatch")
+        }
+    }
+
+    private fun fetchText(url: String): String {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = openConnection(url)
+            readBody(connection)
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    private fun sha256Hex(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        file.inputStream().use { input ->
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return buildString(digest.digestLength * 2) {
+            for (byte in digest.digest()) {
+                val value = byte.toInt() and 0xFF
+                append(HEX_CHARS[value ushr 4])
+                append(HEX_CHARS[value and 0x0F])
+            }
+        }
+    }
+
     private fun readBody(connection: HttpURLConnection): String {
         if (connection.responseCode !in 200..299) {
             throw IOException("GitHub request failed with HTTP ${connection.responseCode}")
@@ -198,5 +254,6 @@ class GithubAppUpdater(context: Context) : AppUpdater {
         const val USER_AGENT = "NyawitLauncher (Android TV; GitHub releases update check)"
         const val CONNECT_TIMEOUT_MS = 15_000
         const val READ_TIMEOUT_MS = 60_000
+        const val HEX_CHARS = "0123456789abcdef"
     }
 }

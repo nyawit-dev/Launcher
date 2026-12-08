@@ -1,5 +1,6 @@
 package dev.nyawit.feature.settings.appearance
 
+import dev.nyawit.domain.appearance.HomeLayout
 import dev.nyawit.domain.appearance.SurfaceFinish
 import dev.nyawit.domain.appearance.ThemeStyle
 import dev.nyawit.domain.appearance.ThemeStyleCategory
@@ -46,4 +47,10 @@ fun TypographyTone.labelResource(): Int = when (this) {
     TypographyTone.BOLD_COMIC -> R.string.trait_type_comic
     TypographyTone.MONO_ARCADE -> R.string.trait_type_mono
     TypographyTone.EDITORIAL_SERIF -> R.string.trait_type_serif
+}
+
+fun HomeLayout.labelResource(): Int = when (this) {
+    HomeLayout.CAROUSEL -> R.string.appearance_layout_carousel
+    HomeLayout.GRID -> R.string.appearance_layout_grid
+    HomeLayout.SPOTLIGHT_GRID -> R.string.appearance_layout_spotlight_grid
 }

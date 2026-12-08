@@ -1,5 +1,6 @@
 package dev.nyawit.feature.settings.pictures
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -25,8 +26,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,17 +46,81 @@ import dev.nyawit.core.ui.designsystem.StyledPanel
 import dev.nyawit.domain.appearance.Appearance
 import dev.nyawit.domain.pictures.WallpaperPreset
 import dev.nyawit.feature.settings.R
+import kotlinx.coroutines.launch
 
-/** Wallpaper picker, built-in presets, background dim & blur, and idle ambient clock timer. */
+private val SlideshowIntervals = listOf(0, 1, 5, 15, 30)
+
+/** Wallpaper picker, slideshow, built-in presets, background dim & blur, and idle ambient clock timer. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WallpaperScreen(
     state: WallpaperState,
     onIntent: (WallpaperIntent) -> Unit,
+    listFolderImages: suspend (String) -> List<String> = { emptyList() },
     modifier: Modifier = Modifier,
 ) {
+    val scope = rememberCoroutineScope()
+    var pickerNotice by remember { mutableStateOf<Int?>(null) }
+
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { onIntent(WallpaperIntent.PictureChosen(it.toString())) }
+        uri?.let {
+            pickerNotice = null
+            onIntent(WallpaperIntent.PictureChosen(it.toString()))
+        }
+    }
+    val fallbackPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        uri?.let {
+            pickerNotice = null
+            onIntent(WallpaperIntent.PictureChosen(it.toString()))
+        }
+    }
+    val multiPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) {
+            pickerNotice = null
+            onIntent(WallpaperIntent.SlideshowPhotosAdded(uris.map { it.toString() }))
+        }
+    }
+    val fallbackMultiPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
+        if (uris.isNotEmpty()) {
+            pickerNotice = null
+            onIntent(WallpaperIntent.SlideshowPhotosAdded(uris.map { it.toString() }))
+        }
+    }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { treeUri ->
+        if (treeUri != null) {
+            scope.launch {
+                val images = runCatching { listFolderImages(treeUri.toString()) }.getOrDefault(emptyList())
+                if (images.isNotEmpty()) {
+                    pickerNotice = null
+                    onIntent(WallpaperIntent.SlideshowPhotosAdded(images))
+                }
+            }
+        }
+    }
+
+    fun launchSingleImagePicker() {
+        pickerNotice = null
+        val opened = runCatching { picker.launch(arrayOf("image/*")) }.isSuccess ||
+            runCatching { fallbackPicker.launch("image/*") }.isSuccess
+        if (!opened) {
+            pickerNotice = R.string.wallpaper_no_picker
+        }
+    }
+
+    fun launchMultiImagePicker() {
+        pickerNotice = null
+        val opened = runCatching { multiPicker.launch(arrayOf("image/*")) }.isSuccess ||
+            runCatching { fallbackMultiPicker.launch("image/*") }.isSuccess
+        if (!opened) {
+            pickerNotice = R.string.wallpaper_no_picker
+        }
+    }
+
+    fun launchFolderPicker() {
+        pickerNotice = null
+        if (runCatching { folderPicker.launch(null) }.isFailure) {
+            pickerNotice = R.string.wallpaper_no_folder_picker
+        }
     }
     val chooseFocus = remember { FocusRequester() }
     var hadUri by remember { mutableStateOf(state.uri != null) }
@@ -108,14 +175,28 @@ fun WallpaperScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ActionRow(
                 label = stringResource(R.string.wallpaper_choose),
-                onClick = { picker.launch(arrayOf("image/*")) },
+                onClick = ::launchSingleImagePicker,
                 modifier = Modifier.weight(1f).focusRequester(chooseFocus),
             )
             if (state.uri != null) {
                 ActionRow(
                     label = stringResource(R.string.wallpaper_clear),
-                    onClick = { onIntent(WallpaperIntent.PictureCleared) },
+                    onClick = {
+                        pickerNotice = null
+                        onIntent(WallpaperIntent.PictureCleared)
+                    },
                     modifier = Modifier.weight(1f),
+                )
+            }
+        }
+
+        pickerNotice?.let { noticeRes ->
+            StyledPanel(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(noticeRes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                 )
             }
         }
@@ -224,7 +305,114 @@ fun WallpaperScreen(
             }
         }
 
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = stringResource(R.string.wallpaper_slideshow),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SlideshowIntervals.forEach { mins ->
+                    CompactChip(
+                        label = if (mins == 0) {
+                            stringResource(R.string.wallpaper_off)
+                        } else {
+                            stringResource(R.string.wallpaper_ambient_mins, mins)
+                        },
+                        selected = state.slideshowIntervalMinutes == mins,
+                        onClick = { onIntent(WallpaperIntent.SlideshowIntervalSelected(mins)) },
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ActionRow(
+                    label = stringResource(R.string.wallpaper_slideshow_add_photos),
+                    onClick = ::launchMultiImagePicker,
+                    modifier = Modifier.weight(1f),
+                )
+                ActionRow(
+                    label = stringResource(R.string.wallpaper_slideshow_pick_folder),
+                    onClick = ::launchFolderPicker,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            if (state.slideshowUris.isNotEmpty() || state.slideshowIntervalMinutes > 0) {
+                ActionRow(
+                    label = stringResource(R.string.wallpaper_slideshow_clear),
+                    onClick = { onIntent(WallpaperIntent.SlideshowCleared) },
+                )
+            }
+            Text(
+                text = if (state.slideshowUris.isEmpty()) {
+                    stringResource(R.string.wallpaper_slideshow_empty)
+                } else {
+                    stringResource(R.string.wallpaper_slideshow_count, state.slideshowUris.size)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            state.slideshowUris.forEach { uri ->
+                key(uri) {
+                    SlideshowUriRow(
+                        uri = uri,
+                        onRemove = { onIntent(WallpaperIntent.SlideshowPhotoRemoved(uri)) },
+                    )
+                }
+            }
+        }
+
         Spacer(Modifier.height(6.dp))
+    }
+}
+
+@Composable
+private fun SlideshowUriRow(
+    uri: String,
+    onRemove: () -> Unit,
+) {
+    val spec = LocalThemeVisualSpec.current
+    val displayName = remember(uri) {
+        val decoded = Uri.decode(uri)
+        decoded.substringAfterLast('/').substringAfterLast(':').ifBlank { uri }
+    }
+    FocusableTile(
+        onClick = onRemove,
+        zooms = false,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(34.dp),
+        shape = RoundedCornerShape(minOf(spec.cornerDp, 10).dp),
+    ) { focused ->
+        val contentColor = if (focused) {
+            MaterialTheme.colorScheme.inverseOnSurface
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = displayName,
+                style = MaterialTheme.typography.bodyMedium,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                imageVector = AppIcons.Trash,
+                contentDescription = stringResource(R.string.wallpaper_slideshow_remove),
+                tint = contentColor,
+                modifier = Modifier.size(14.dp),
+            )
+        }
     }
 }
 

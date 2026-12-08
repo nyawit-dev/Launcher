@@ -41,6 +41,14 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
             .putString(KEY_AUTO_NIGHT_STYLE, appearance.autoTheme.nightStyle.name)
             .putInt(KEY_AUTO_DAY_HOUR, appearance.autoTheme.dayStartHour)
             .putInt(KEY_AUTO_NIGHT_HOUR, appearance.autoTheme.nightStartHour)
+            .apply {
+                val iconPack = appearance.iconPackPackage?.takeIf { it.isNotBlank() }
+                if (iconPack == null) {
+                    remove(KEY_ICON_PACK_PACKAGE)
+                } else {
+                    putString(KEY_ICON_PACK_PACKAGE, iconPack)
+                }
+            }
             .apply()
     }
 
@@ -75,6 +83,7 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
                 dayStartHour = preferences.getInt(KEY_AUTO_DAY_HOUR, defaults.autoTheme.dayStartHour),
                 nightStartHour = preferences.getInt(KEY_AUTO_NIGHT_HOUR, defaults.autoTheme.nightStartHour),
             ),
+            iconPackPackage = preferences.getString(KEY_ICON_PACK_PACKAGE, null)?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -95,5 +104,6 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
         const val KEY_AUTO_NIGHT_STYLE = "auto_theme_night_style"
         const val KEY_AUTO_DAY_HOUR = "auto_theme_day_hour"
         const val KEY_AUTO_NIGHT_HOUR = "auto_theme_night_hour"
+        const val KEY_ICON_PACK_PACKAGE = "icon_pack_package"
     }
 }

@@ -10,11 +10,15 @@ enum class NetworkType {
     OTHER,
 }
 
-/** Device connectivity & TV input status displayed on the home screen. */
+/** Device connectivity, TV input, and storage/memory status displayed on the home screen. */
 data class SystemStatus(
     val networkType: NetworkType = NetworkType.NONE,
     val bluetoothEnabled: Boolean = false,
     val hasTvInputs: Boolean = false,
+    val storageFreeBytes: Long = 0L,
+    val storageTotalBytes: Long = 0L,
+    val ramAvailableBytes: Long = 0L,
+    val ramTotalBytes: Long = 0L,
 )
 
 /** Port: observes connectivity, Bluetooth power state, and TV input availability. */

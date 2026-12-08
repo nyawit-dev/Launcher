@@ -58,6 +58,7 @@ import dev.nyawit.core.ui.designsystem.styleComponentOf
 import dev.nyawit.domain.appearance.AppSortOrder
 import dev.nyawit.domain.appearance.Appearance
 import dev.nyawit.domain.appearance.ClockStyle
+import dev.nyawit.domain.appearance.HomeLayout
 import dev.nyawit.domain.appearance.ThemeAppearance
 import dev.nyawit.domain.appearance.ThemeStyle
 import dev.nyawit.domain.appearance.ThemeStyleCategory
@@ -211,6 +212,20 @@ fun AppearanceScreen(
                 }
             }
 
+            item(key = "home-layout") {
+                Section(stringResource(R.string.appearance_home_layout)) {
+                    FlowRowGroup {
+                        HomeLayout.entries.forEach { layout ->
+                            OptionChip(
+                                label = stringResource(layout.labelResource()),
+                                selected = appearance.homeLayout == layout,
+                                onClick = { onIntent(AppearanceIntent.HomeLayoutSelected(layout)) },
+                            )
+                        }
+                    }
+                }
+            }
+
             item(key = "sort-order") {
                 Section(stringResource(R.string.appearance_sort_order)) {
                 FlowRowGroup {
@@ -302,6 +317,27 @@ fun AppearanceScreen(
                     )
                 }
             }
+            }
+
+            item(key = "icon-pack") {
+                Section(stringResource(R.string.appearance_icon_pack)) {
+                    FlowRowGroup {
+                        OptionChip(
+                            label = stringResource(R.string.appearance_icon_pack_default),
+                            selected = appearance.iconPackPackage == null,
+                            onClick = { onIntent(AppearanceIntent.IconPackSelected(null)) },
+                        )
+                        state.iconPacks.forEach { pack ->
+                            key(pack.packageName) {
+                                OptionChip(
+                                    label = pack.label,
+                                    selected = appearance.iconPackPackage == pack.packageName,
+                                    onClick = { onIntent(AppearanceIntent.IconPackSelected(pack.packageName)) },
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -635,19 +671,30 @@ private fun AppearancePreview(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     listOf("Play", "Video", "Music").forEachIndexed { index, name ->
+                        val isCarousel = appearance.homeLayout == HomeLayout.CAROUSEL
                         val focused = index == 1
-                        val tilt = when (index) {
-                            0 -> 24f
-                            2 -> -24f
-                            else -> 0f
+                        val tilt = if (isCarousel) {
+                            when (index) {
+                                0 -> 24f
+                                2 -> -24f
+                                else -> 0f
+                            }
+                        } else {
+                            0f
+                        }
+                        val cardWeight = if (isCarousel && focused) 1.25f else if (isCarousel) 0.88f else 1f
+                        val cardHeight = if (isCarousel) {
+                            previewTileHeight + if (focused) 10.dp else -4.dp
+                        } else {
+                            previewTileHeight
                         }
                         styleComponent.CarouselCard(
                             focused = focused,
                             selected = focused,
                             roles = roles,
                             modifier = Modifier
-                                .weight(if (focused) 1.25f else 0.88f)
-                                .height(previewTileHeight + if (focused) 10.dp else -4.dp)
+                                .weight(cardWeight)
+                                .height(cardHeight)
                                 .graphicsLayer {
                                     rotationY = tilt
                                     cameraDistance = 16f * density

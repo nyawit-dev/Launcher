@@ -4,14 +4,26 @@
     <string name="settings_subtitle">Customize your TV</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_appearance_summary">20 dark &amp; light styles</string>
+    <string name="settings_default_launcher">Default launcher</string>
+    <string name="settings_default_launcher_summary">Home button &amp; no-ADB setup</string>
     <string name="settings_hide_apps">Hide apps</string>
     <string name="settings_hide_apps_summary">Show or hide apps</string>
     <string name="settings_wallpaper">Wallpaper</string>
     <string name="settings_wallpaper_summary">Picture, blur &amp; dim</string>
+    <string name="settings_shortcuts">Shortcuts</string>
+    <string name="settings_shortcuts_summary">Web, deep link &amp; TV input</string>
+    <string name="settings_parental">Parental controls</string>
+    <string name="settings_parental_summary">PIN, Kid Mode &amp; app locks</string>
+    <string name="settings_widgets">Widgets</string>
+    <string name="settings_widgets_summary">Weather &amp; Now Playing</string>
+    <string name="settings_companion">Web companion</string>
+    <string name="settings_companion_summary">Manage launcher from browser</string>
     <string name="settings_search">Search apps</string>
     <string name="settings_search_summary">Find installed apps</string>
     <string name="settings_auto_start">Auto start</string>
     <string name="settings_auto_start_summary">Launch app on boot</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_summary">Export or import JSON</string>
     <string name="settings_about">About</string>
     <string name="settings_about_summary">Version &amp; theme</string>
 
@@ -27,6 +39,10 @@
     <string name="appearance_sort_custom">Custom</string>
     <string name="appearance_sort_recent">Recent</string>
     <string name="appearance_sort_name">A–Z</string>
+    <string name="appearance_home_layout">Home layout</string>
+    <string name="appearance_layout_carousel">Carousel</string>
+    <string name="appearance_layout_grid">Grid</string>
+    <string name="appearance_layout_spotlight_grid">Grouped Rows</string>
     <string name="appearance_tile_style">Tile style</string>
     <string name="appearance_tile_auto">Auto</string>
     <string name="appearance_tile_icon">Icon card</string>
@@ -43,6 +59,8 @@
     <string name="appearance_clock_compact">Compact</string>
     <string name="appearance_clock_editorial">Editorial</string>
     <string name="appearance_clock_hidden">Hidden</string>
+    <string name="appearance_icon_pack">Icon pack</string>
+    <string name="appearance_icon_pack_default">System default</string>
     <string name="appearance_preview">Live Preview</string>
 
     <!-- Style categories -->
@@ -108,6 +126,104 @@
     <string name="wallpaper_ambient_mins">%1$d min</string>
     <string name="wallpaper_none">Using the active theme\'s ambient backdrop</string>
     <string name="wallpaper_chosen">Custom picture is active</string>
+    <string name="wallpaper_slideshow">Wallpaper slideshow</string>
+    <string name="wallpaper_slideshow_add_photos">Add slideshow photos</string>
+    <string name="wallpaper_slideshow_pick_folder">Pick folder</string>
+    <string name="wallpaper_slideshow_clear">Clear slideshow</string>
+    <string name="wallpaper_slideshow_empty">No slideshow photos added</string>
+    <string name="wallpaper_slideshow_count">%1$d photos in slideshow</string>
+    <string name="wallpaper_slideshow_remove">Remove photo</string>
+    <string name="wallpaper_no_picker">No file picker is available on this TV. Use built-in presets below or upload an image via Web Companion.</string>
+    <string name="wallpaper_no_folder_picker">Folder picker is not supported on this TV. Use built-in presets or Web Companion to upload wallpapers.</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcuts_title">Custom shortcuts</string>
+    <string name="shortcuts_add">Add shortcut</string>
+    <string name="shortcuts_empty">No custom shortcuts yet. Add a website, deep link, or TV input.</string>
+    <string name="shortcuts_delete">Delete shortcut</string>
+    <string name="shortcuts_dialog_title">New shortcut</string>
+    <string name="shortcuts_kind">Shortcut type</string>
+    <string name="shortcuts_kind_url">URL</string>
+    <string name="shortcuts_kind_deep_link">Deep Link</string>
+    <string name="shortcuts_kind_tv_input">TV Input</string>
+    <string name="shortcuts_label">Label</string>
+    <string name="shortcuts_label_hint">e.g. YouTube Web or HDMI 1</string>
+    <string name="shortcuts_target">Target</string>
+    <string name="shortcuts_target_hint_url">https://example.com</string>
+    <string name="shortcuts_target_hint_deep_link">app://action or intent://…</string>
+    <string name="shortcuts_target_hint_tv_input">com.android.tv/.MainActivity or input ID</string>
+    <string name="shortcuts_category">Category</string>
+    <string name="shortcuts_cat_tv">TV</string>
+    <string name="shortcuts_cat_games">Games</string>
+    <string name="shortcuts_cat_media">Media</string>
+    <string name="shortcuts_cat_other">Other</string>
+    <string name="shortcuts_cancel">Cancel</string>
+    <string name="shortcuts_save">Save</string>
+
+    <!-- Parental controls -->
+    <string name="parental_title">Parental controls</string>
+    <string name="parental_pin_active">4-digit PIN is active</string>
+    <string name="parental_pin_not_set">No PIN set</string>
+    <string name="parental_set_pin">Set PIN</string>
+    <string name="parental_change_pin">Change PIN</string>
+    <string name="parental_remove_pin">Remove PIN</string>
+    <string name="parental_kid_mode_on">Kid Mode: On</string>
+    <string name="parental_kid_mode_off">Kid Mode: Off</string>
+    <string name="parental_lock_settings_on">Lock Settings: On</string>
+    <string name="parental_lock_settings_off">Lock Settings: Off</string>
+    <string name="parental_pin_required_hint">Set a 4-digit PIN to enable Kid Mode and Lock Settings.</string>
+    <string name="parental_app_locks">App locks (%1$d locked)</string>
+    <string name="parental_app_locked">Locked</string>
+    <string name="parental_app_unlocked">Unlocked</string>
+    <string name="parental_pin_dialog_set">Set 4-digit PIN</string>
+    <string name="parental_pin_dialog_confirm">Confirm 4-digit PIN</string>
+    <string name="parental_pin_dialog_verify_change">Enter current PIN</string>
+    <string name="parental_pin_dialog_verify_remove">Enter PIN to remove</string>
+    <string name="parental_pin_error_incorrect">Incorrect PIN. Try again.</string>
+    <string name="parental_pin_error_mismatch">PINs didn\'t match. Try again.</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets &amp; Cards</string>
+    <string name="widgets_weather_title">Weather widget</string>
+    <string name="widgets_weather_on">Weather: On</string>
+    <string name="widgets_weather_off">Weather: Off</string>
+    <string name="widgets_weather_selected_city">City: %1$s</string>
+    <string name="widgets_weather_no_city">No city selected yet. Search for a city below.</string>
+    <string name="widgets_weather_city_hint">Search city (e.g. Jakarta)…</string>
+    <string name="widgets_weather_search">Search</string>
+    <string name="widgets_weather_searching">Searching…</string>
+    <string name="widgets_weather_search_error">Couldn\'t search cities. Check your connection and try again.</string>
+    <string name="widgets_weather_no_results">No matching cities found.</string>
+    <string name="widgets_weather_refresh">Refresh weather</string>
+    <string name="widgets_weather_refreshing">Refreshing…</string>
+    <string name="widgets_weather_current">%1$d°C · %2$s · %3$s</string>
+    <string name="widgets_weather_condition_clear">Clear</string>
+    <string name="widgets_weather_condition_cloudy">Cloudy</string>
+    <string name="widgets_weather_condition_fog">Fog</string>
+    <string name="widgets_weather_condition_rain">Rain</string>
+    <string name="widgets_weather_condition_storm">Storm</string>
+    <string name="widgets_weather_condition_snow">Snow</string>
+    <string name="widgets_media_title">Now Playing media card</string>
+    <string name="widgets_media_access_granted">Access granted</string>
+    <string name="widgets_media_access_not_granted">Access not granted</string>
+    <string name="widgets_media_access_hint">Grant Notification Access so the home screen can show active media playback.</string>
+    <string name="widgets_media_open_settings">Open Notification Access Settings</string>
+    <string name="widgets_media_playing">Playing</string>
+    <string name="widgets_media_paused">Paused</string>
+    <string name="widgets_media_nothing_playing">No active media playback right now.</string>
+
+    <!-- Web Companion -->
+    <string name="companion_title">Web companion</string>
+    <string name="companion_description">Start the local Wi-Fi server to manage your TV launcher from a phone or computer on the same network.</string>
+    <string name="companion_status_running">Running</string>
+    <string name="companion_status_stopped">Stopped</string>
+    <string name="companion_start">Start server</string>
+    <string name="companion_stop">Stop server</string>
+    <string name="companion_open_in_browser">Open this address in your browser:</string>
+    <string name="companion_actions_title">Supported browser actions</string>
+    <string name="companion_action_apps">Reorder and rename installed apps</string>
+    <string name="companion_action_wallpaper">Upload a custom wallpaper image</string>
+    <string name="companion_action_backup">Export and restore launcher backups</string>
 
     <!-- Search -->
     <string name="search_title">Search apps</string>
@@ -120,6 +236,26 @@
     <!-- Auto start -->
     <string name="auto_start_title">Auto start</string>
     <string name="auto_start_none">None</string>
+    <string name="auto_start_overlay_title">Display over other apps</string>
+    <string name="auto_start_overlay_granted">Allowed</string>
+    <string name="auto_start_overlay_missing">Needed on Android 10+</string>
+    <string name="auto_start_overlay_hint">Required on Android 10+ so the chosen app can launch automatically after boot.</string>
+    <string name="auto_start_overlay_allow">Allow display over other apps</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup &amp; restore</string>
+    <string name="backup_description">Export your launcher appearance, app order, hidden apps, custom names, wallpaper, and auto-start settings to a JSON file, or restore them from a saved backup.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_export_summary">Save settings as a JSON file</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_import_summary">Restore settings from a JSON file</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_exported">Backup exported successfully.</string>
+    <string name="backup_imported">Restored %1$d sections.</string>
+    <string name="backup_imported_with_skipped">Restored %1$d sections (%2$d items skipped).</string>
+    <string name="backup_error_export">Couldn\'t export backup. Please try again.</string>
+    <string name="backup_error_import">Couldn\'t import backup. Make sure the file is a valid Nyawit backup.</string>
+    <string name="backup_error_no_picker">No file picker is available on this device.</string>
 
     <!-- About -->
     <string name="about_title">About</string>
@@ -145,4 +281,30 @@
     <string name="update_error_check">Couldn\'t check for updates. Check the connection and try again.</string>
     <string name="update_error_download">Download failed. Please try again.</string>
     <string name="update_error_install">Couldn\'t open the installer. Please try again.</string>
+    <!-- Default launcher -->
+    <string name="default_launcher_title">Default launcher</string>
+    <string name="default_launcher_status_title">Current status</string>
+    <string name="default_launcher_refresh">Refresh</string>
+    <string name="default_launcher_system_label">System Default</string>
+    <string name="default_launcher_system_default">Default</string>
+    <string name="default_launcher_system_not_default">Not default</string>
+    <string name="default_launcher_system_current">Current: %1$s</string>
+    <string name="default_launcher_override_label">Home Button Override</string>
+    <string name="default_launcher_override_active">Active</string>
+    <string name="default_launcher_override_inactive">Not enabled</string>
+    <string name="default_launcher_system_section_title">System Default Home</string>
+    <string name="default_launcher_system_description">Choose Nyawit Launcher as the system Home app when your TV allows it.</string>
+    <string name="default_launcher_oem_note">Note: Many TV manufacturers lock the system Home chooser or reset it after reboot. If the dialog does not open, use the No-ADB Home Button Override below.</string>
+    <string name="default_launcher_set_system_button">Set as System Default Home</string>
+    <string name="default_launcher_no_system_dialog">This TV blocked or does not provide a system Home chooser dialog. Use the No-ADB Home Button Override below instead.</string>
+    <string name="default_launcher_dismiss">Dismiss</string>
+    <string name="default_launcher_override_section_title">No-ADB Home Button Override</string>
+    <string name="default_launcher_override_description">Uses Accessibility to open Nyawit Launcher whenever you press the remote\'s Home button, without ADB or a PC.</string>
+    <string name="default_launcher_step_1">1. Select \"Open Accessibility Settings\" below.</string>
+    <string name="default_launcher_step_2">2. Find \"Nyawit Launcher\" in Accessibility services and turn it On.</string>
+    <string name="default_launcher_step_3">3. Return here and keep \"Intercept Home button\" turned On.</string>
+    <string name="default_launcher_open_accessibility">Open Accessibility Settings</string>
+    <string name="default_launcher_intercept_home">Intercept Home button</string>
+    <string name="default_launcher_toggle_on">On</string>
+    <string name="default_launcher_toggle_off">Off</string>
 </resources>

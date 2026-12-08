@@ -1,6 +1,7 @@
 package dev.nyawit.platform.pictures
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -9,6 +10,7 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.net.Uri
+import android.provider.DocumentsContract
 import dev.nyawit.domain.pictures.WallpaperPreset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -26,6 +28,44 @@ class WallpaperImages(context: Context) {
 
     @Volatile
     private var cachedBitmap: Bitmap? = null
+
+    fun clearCache() {
+        cachedKey = null
+        cachedBitmap = null
+    }
+
+    suspend fun listFolderImages(treeUri: String): List<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val parsedTreeUri = Uri.parse(treeUri)
+            runCatching {
+                appContext.contentResolver.takePersistableUriPermission(
+                    parsedTreeUri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
+            }
+            val treeDocumentId = DocumentsContract.getTreeDocumentId(parsedTreeUri)
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(parsedTreeUri, treeDocumentId)
+            val projection = arrayOf(
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_MIME_TYPE,
+            )
+            val images = mutableListOf<String>()
+            appContext.contentResolver.query(childrenUri, projection, null, null, null)?.use { cursor ->
+                val idIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val mimeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                if (idIdx >= 0 && mimeIdx >= 0) {
+                    while (cursor.moveToNext()) {
+                        val docId = cursor.getString(idIdx) ?: continue
+                        val mimeType = cursor.getString(mimeIdx) ?: continue
+                        if (mimeType.startsWith("image/", ignoreCase = true)) {
+                            images += DocumentsContract.buildDocumentUriUsingTree(parsedTreeUri, docId).toString()
+                        }
+                    }
+                }
+            }
+            images
+        }.getOrDefault(emptyList())
+    }
 
     suspend fun load(uri: String, blurRadiusDp: Int = 0): Bitmap? = withContext(Dispatchers.IO) {
         val cacheKey = "$uri@$blurRadiusDp"
