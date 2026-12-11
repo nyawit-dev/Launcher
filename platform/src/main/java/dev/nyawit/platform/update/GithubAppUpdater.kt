@@ -248,7 +248,7 @@ class GithubAppUpdater(context: Context) : AppUpdater {
     }
 
     private companion object {
-        const val ACTION_INSTALL_RESULT = "dev.nyawit.launcher.UPDATE_INSTALL_RESULT"
+        const val ACTION_INSTALL_RESULT = "dev.nyawit.launchertv.UPDATE_INSTALL_RESULT"
         const val LATEST_RELEASE_URL =
             "https://api.github.com/repos/nyawit-dev/launcher-tv/releases/latest"
         const val USER_AGENT = "NyawitLauncher (Android TV; GitHub releases update check)"

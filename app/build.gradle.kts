@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.nyawit.launcher"
+        applicationId = "dev.nyawit.launchertv"
         minSdk = 24
         targetSdk = 37
         versionCode = launcherVersionCode

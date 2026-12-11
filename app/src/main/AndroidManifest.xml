@@ -85,7 +85,7 @@
             android:name="dev.nyawit.platform.update.UpdateInstallReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="dev.nyawit.launcher.UPDATE_INSTALL_RESULT" />
+                <action android:name="dev.nyawit.launchertv.UPDATE_INSTALL_RESULT" />
             </intent-filter>
         </receiver>
     </application>

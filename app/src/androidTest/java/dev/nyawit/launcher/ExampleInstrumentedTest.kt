@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("dev.nyawit.launcher", appContext.packageName)
+        assertEquals("dev.nyawit.launchertv", appContext.packageName)
     }
 }
